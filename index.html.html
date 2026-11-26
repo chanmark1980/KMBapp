@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>九巴即時到站時間查詢 | KMB Real-Time Bus ETA &amp; OpenStreetMap 路線圖</title>
-  <meta name="description" content="免費查詢九龍巴士 (KMB) 及龍運巴士 (LWB) 實時預計到達時間 (ETA)。支援路線編號及中英文巴士站名即時搜尋、往返方向切換及 OpenStreetMap 方向性路線圖，直連香港政府開放數據平台 DATA.GOV.HK。" />
-  <meta name="keywords" content="九巴, KMB, 龍運巴士, LWB, 即時到站, 巴士到站時間, Bus ETA, Hong Kong Bus, OpenStreetMap, 巴士路線圖, DATA.GOV.HK" />
+  <title>九巴即時到站時間查詢 | KMB Real-Time Bus ETA &amp; 路線地圖</title>
+  <meta name="description" content="免費查詢九龍巴士 (KMB) 及龍運巴士 (LWB) 實時預計到達時間 (ETA)。支援路線編號及中英文巴士站名即時搜尋、往返方向切換、我的收藏及方向性路線地圖。" />
+  <meta name="keywords" content="九巴, KMB, 龍運巴士, LWB, 即時到站, 巴士到站時間, Bus ETA, Hong Kong Bus, 巴士路線圖" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-  <meta name="author" content="KMB Live ETA Explorer" />
 
   <!-- Canonical & Hreflang (Updated dynamically on route/stop navigation) -->
-  <link rel="canonical" id="seo-canonical" href="https://example.com/" />
-  <link rel="alternate" hreflang="zh-Hant-HK" href="https://example.com/?lang=tc" />
-  <link rel="alternate" hreflang="en-HK" href="https://example.com/?lang=en" />
-  <link rel="alternate" hreflang="x-default" href="https://example.com/" />
+  <link rel="canonical" id="seo-canonical" href="https://kmbapp-xi.vercel.app/" />
+  <link rel="alternate" hreflang="zh-Hant-HK" href="https://kmbapp-xi.vercel.app/?lang=tc" />
+  <link rel="alternate" hreflang="en-HK" href="https://kmbapp-xi.vercel.app/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://kmbapp-xi.vercel.app/" />
 
   <!-- GEO Meta Tags (Hong Kong Regional Targeting) -->
   <meta name="geo.region" content="HK" />
@@ -25,8 +24,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="九巴即時到站查詢 KMB Live ETA" />
   <meta property="og:title" id="og-title" content="九巴即時到站時間查詢 | KMB Real-Time Bus ETA" />
-  <meta property="og:description" id="og-description" content="即時查詢九巴及龍運巴士路線預計到達時間，支援中英文站名搜尋及方向性 OpenStreetMap 地圖展示。" />
-  <meta property="og:url" id="og-url" content="https://example.com/" />
+  <meta property="og:description" id="og-description" content="即時查詢九巴及龍運巴士路線預計到達時間，支援中英文站名搜尋、往返方向切換及方向性路線地圖。" />
+  <meta property="og:url" id="og-url" content="" />
   <meta property="og:locale" content="zh_HK" />
   <meta property="og:locale:alternate" content="en_HK" />
 
@@ -35,14 +34,13 @@
   <meta name="twitter:title" id="tw-title" content="九巴即時到站時間查詢 | KMB Real-Time Bus ETA" />
   <meta name="twitter:description" id="tw-description" content="支援路線編號及中英文站名搜尋、往返方向切換及方向性路線地圖。" />
 
-  <!-- Structured Data (JSON-LD @graph for SEO & GEO / AI Answer Engines) -->
+  <!-- Dynamic Structured Data (JSON-LD @graph for SEO & GEO) -->
   <script type="application/ld+json" id="dynamic-jsonld">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebApplication",
-        "@id": "https://example.com/#webapp",
         "name": "九巴即時到站時間查詢 (KMB Live ETA)",
         "alternateName": "KMB & LWB Real-Time Bus Arrival Tracker",
         "applicationCategory": "TravelApplication",
@@ -57,18 +55,17 @@
             "longitude": 114.1694
           }
         },
-        "description": "即時查詢香港九龍巴士 (KMB) 及龍運巴士 (LWB) 預計到達時間、中英文站名搜尋及方向性路線地圖，數據直連香港政府開放數據平台 hk-td-tis_21-etakmb。"
+        "description": "即時查詢香港九龍巴士 (KMB) 及龍運巴士 (LWB) 預計到達時間、中英文站名搜尋及方向性路線地圖。"
       },
       {
         "@type": "FAQPage",
-        "@id": "https://example.com/#faq",
         "mainEntity": [
           {
             "@type": "Question",
             "name": "九巴即時到站時間數據來源是什麼？更新頻率多久？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "所有路線、巴士站及實時預計到達時間 (ETA) 均直接連接香港政府開放數據平台 DATA.GOV.HK 提供的九巴及龍運巴士公開 API (data.etabus.gov.hk)。官方 ETA 數據每 1 分鐘內更新一次，每個方向最多顯示 3 個即將抵達班次；路線及巴士站清單每日更新一次。"
+              "text": "路線、巴士站及實時預計到達時間 (ETA) 均直接來自香港政府開放數據平台 DATA.GOV.HK 提供的九巴及龍運巴士公開 API。官方 ETA 數據每 1 分鐘內更新一次，每個方向最多顯示 3 個即將抵達班次。"
             }
           },
           {
@@ -76,15 +73,7 @@
             "name": "如何使用中英文站名或路線編號查詢巴士到站時間？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "在首頁搜尋欄輸入九巴或龍運路線編號（如 1A、6、968、A21），或直接輸入繁體中文或英文巴士站名（如 尖沙咀、Mong Kok、沙田），即可即時檢視往程 (Outbound) 及返程 (Inbound) 的實時到站時間與方向性路線地圖。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "地圖上的路線方向如何分辨？是否顯示真實道路軌跡？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "地圖以紅色代表往程 (Outbound / O)、藍色代表返程 (Inbound / I)，並標示起點、終點、順序站號及行車方向箭頭。由於九巴開放數據僅提供巴士站 WGS84 座標及站序，不含實際馬路幾何軌跡，路線以官方站序連線呈現而不作虛構。"
+              "text": "在首頁搜尋欄輸入九巴或龍運路線編號（如 1A、6、968、A21），或輸入繁體中文或英文巴士站名（如 尖沙咀、Mong Kok、沙田），即可檢視往返方向到站時間與方向性路線地圖。"
             }
           }
         ]
@@ -93,21 +82,51 @@
   }
   </script>
 
-  <!-- GTM / GA4 / Consent Mode v2 Bootstrap (Zero-blocking, ready for production IDs) -->
+  <!-- =========================================================================
+       GTM / GA4 / PIXEL OWNER CONFIGURATION (ALL EMPTY BY DEFAULT — NO PERSONAL KEYS)
+       See README.md for installation instructions.
+       ========================================================================= -->
   <script>
+    window.KMB_TRACKING_CONFIG = {
+      gtmId: '',           // e.g. 'GTM-XXXXXXX'
+      ga4Id: '',           // e.g. 'G-XXXXXXXXXX'
+      metaPixelId: '',     // e.g. '123456789012345'
+      tiktokPixelId: '',   // e.g. 'CXXXXXXXXXXXXXXX'
+      consentAnalytics: true,
+      consentAds: false
+    };
+
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
     gtag('consent', 'default', {
-      'analytics_storage': 'granted',
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied',
+      'analytics_storage': window.KMB_TRACKING_CONFIG.consentAnalytics ? 'granted' : 'denied',
+      'ad_storage': window.KMB_TRACKING_CONFIG.consentAds ? 'granted' : 'denied',
+      'ad_user_data': window.KMB_TRACKING_CONFIG.consentAds ? 'granted' : 'denied',
+      'ad_personalization': window.KMB_TRACKING_CONFIG.consentAds ? 'granted' : 'denied',
       'wait_for_update': 500
     });
   </script>
 
-  <!-- Tailwind CSS, Leaflet, Lucide Icons -->
+  <!-- Dark Mode Pre-Init (Prevents white flash on dark preference) -->
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem('kmb_eta_theme_v1');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS (Class-based Dark Mode), Leaflet, Lucide Icons -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = { darkMode: 'class' };
+    }
+  </script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -117,18 +136,13 @@
 
     :root {
       --kmb-red: #D61F26;
-      --kmb-red-dark: #B0161C;
       --inbound-blue: #1D4ED8;
-      --inbound-blue-dark: #1E40AF;
     }
 
     body {
       font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background-color: #F8FAFC;
-      color: #0F172A;
     }
 
-    /* Explicit map height for Leaflet stability across responsive breakpoints */
     #route-map {
       width: 100%;
       height: 360px;
@@ -140,7 +154,28 @@
       }
     }
 
-    /* Custom Leaflet Markers */
+    /* Dark Mode subtle map tile toning & popup styling */
+    html.dark .leaflet-tile-pane {
+      filter: brightness(0.82) contrast(1.06) saturate(0.85);
+    }
+    html.dark .leaflet-popup-content-wrapper,
+    html.dark .leaflet-popup-tip {
+      background: #1E293B;
+      color: #F1F5F9;
+    }
+    html.dark .leaflet-control-zoom a {
+      background-color: #1E293B;
+      color: #F1F5F9;
+      border-color: #334155;
+    }
+    html.dark .leaflet-control-attribution {
+      background: rgba(15, 23, 42, 0.85) !important;
+      color: #94A3B8 !important;
+    }
+    html.dark .leaflet-control-attribution a {
+      color: #CBD5E1 !important;
+    }
+
     .stop-pin {
       display: flex;
       align-items: center;
@@ -164,23 +199,21 @@
       pointer-events: none;
     }
 
-    /* Subtle scrollbars for stop list & event drawer */
     .custom-scroll::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     .custom-scroll::-webkit-scrollbar-track {
-      background: #F1F5F9;
+      background: transparent;
     }
     .custom-scroll::-webkit-scrollbar-thumb {
       background: #CBD5E1;
       border-radius: 9999px;
     }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
+    html.dark .custom-scroll::-webkit-scrollbar-thumb {
+      background: #475569;
     }
 
-    /* Pulse indicator for live ETA */
     @keyframes livePulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.4; }
@@ -190,15 +223,15 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-red-100 selection:text-red-900">
+<body class="min-h-screen flex flex-col antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 selection:bg-red-100 selection:text-red-900">
 
-  <!-- Skip to Content Link (Accessibility & SEO) -->
+  <!-- Skip to Content Link -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-red-600 focus:text-white focus:rounded-lg">
     跳至主要內容 / Skip to main content
   </a>
 
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+  <!-- Clean Consumer Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Brand -->
       <div class="flex items-center gap-2.5 min-w-0">
@@ -206,38 +239,27 @@
           <i data-lucide="bus" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 truncate" data-i18n="brandTitle">九巴即時到站</span>
-            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
-              <span>LIVE API</span>
-            </span>
-          </div>
-          <p class="text-[11px] text-slate-500 truncate hidden sm:block" data-i18n="brandSubtitle">KMB &amp; LWB 實時到站 · OpenStreetMap 路線圖</p>
+          <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white truncate block" data-i18n="brandTitle">九巴即時到站</span>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block" data-i18n="brandSubtitle">KMB &amp; LWB 實時到站 · 方向路線地圖</p>
         </div>
       </div>
 
-      <!-- Header Utility Actions -->
-      <nav aria-label="主要工具導覽" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="btn-lang-toggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer" title="切換語言 / Switch Language">
+      <!-- Clean Commuter Controls: My Favourites, Dark Mode, Language -->
+      <nav aria-label="主要導覽" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btn-open-favourites" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/50 hover:text-amber-700 dark:hover:text-amber-300 border border-transparent hover:border-amber-200 dark:hover:border-amber-800 transition-colors cursor-pointer" title="我的收藏路線及巴士站 / My Favourites">
+          <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-amber-400"></i>
+          <span class="hidden sm:inline" data-i18n="myFavBtn">我的收藏</span>
+          <span id="fav-count-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold bg-amber-500 text-white">0</span>
+        </button>
+
+        <button id="btn-theme-toggle" type="button" class="inline-flex items-center justify-center w-9 h-8 rounded-lg text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer" title="切換深色／淺色模式 / Toggle Dark Mode" aria-label="切換深色模式">
+          <i data-lucide="moon" id="icon-moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+
+        <button id="btn-lang-toggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer" title="切換語言 / Switch Language">
           <i data-lucide="languages" class="w-3.5 h-3.5"></i>
           <span id="lang-label">EN</span>
-        </button>
-
-        <button id="btn-open-seo" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer">
-          <i data-lucide="search-check" class="w-3.5 h-3.5 text-indigo-600"></i>
-          <span class="hidden md:inline">SEO / GEO</span>
-        </button>
-
-        <button id="btn-open-tracking" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer relative">
-          <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-600"></i>
-          <span class="hidden sm:inline">GTM / GA4</span>
-          <span id="event-count-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold bg-slate-900 text-white">0</span>
-        </button>
-
-        <button id="btn-open-gaps" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors cursor-pointer">
-          <i data-lucide="info" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline" data-i18n="dataScopeBtn">數據限制 / v2</span>
         </button>
       </nav>
     </div>
@@ -246,25 +268,25 @@
   <!-- Main Content -->
   <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
 
-    <!-- Hero Search Section (Homepage Immediate ETA Lookup) -->
-    <section aria-labelledby="hero-heading" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6">
+    <!-- Hero Search Section -->
+    <section aria-labelledby="hero-heading" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-4 sm:p-6 transition-colors">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
         <div>
-          <h1 id="hero-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight" data-i18n="heroHeading">
+          <h1 id="hero-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="heroHeading">
             九巴 / 龍運即時路線到站查詢
           </h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="heroSub">
-            輸入路線編號（如 1A、6、968、A21）或中英文巴士站名（如 尖沙咀、Mong Kok、沙田）即時查詢
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="heroSub">
+            輸入路線編號（如 1A、6、968、A21）按 Enter 查詢，或輸入中英文巴士站名（如 尖沙咀、Mong Kok）
           </p>
         </div>
-        <div id="api-status-pill" class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 self-start md:self-auto">
+        <div id="api-status-pill" class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start md:self-auto">
           <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="api-status-text">正在連接九巴開放數據...</span>
         </div>
       </div>
 
-      <!-- Search Controls -->
-      <div class="flex flex-col sm:flex-row gap-2.5">
+      <!-- Search Form (Supports Enter key for Direct Route Lookup even if bulk catalog is throttled) -->
+      <form id="search-form" class="flex flex-col sm:flex-row gap-2.5" novalidate>
         <div class="relative flex-1">
           <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
             <i data-lucide="search" class="w-4 h-4"></i>
@@ -276,44 +298,58 @@
             spellcheck="false"
             placeholder="搜尋路線編號（1A, 968）或中英文站名（尖沙咀, Mong Kok）..."
             aria-label="搜尋九巴路線編號或中英文站名"
-            class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#D61F26] focus:ring-2 focus:ring-red-100 outline-none text-sm sm:text-base transition-all"
+            class="w-full pl-10 pr-24 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-900 focus:border-[#D61F26] focus:ring-2 focus:ring-red-100 dark:focus:ring-red-900/40 outline-none text-sm sm:text-base transition-all"
           />
-          <button id="btn-clear-search" type="button" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer" aria-label="清除搜尋">
+          <button id="btn-clear-search" type="button" class="hidden absolute inset-y-0 right-16 pr-2 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer" aria-label="清除搜尋">
             <i data-lucide="x-circle" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-direct-lookup" type="submit" class="absolute inset-y-1.5 right-1.5 px-3 rounded-lg bg-[#D61F26] hover:bg-[#B0161C] text-white text-xs font-bold transition-colors cursor-pointer" data-i18n="searchGoBtn">
+            查詢
           </button>
         </div>
 
         <!-- Search Mode Tabs -->
-        <div role="tablist" aria-label="搜尋模式" class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 self-start sm:self-stretch">
-          <button type="button" role="tab" data-search-mode="all" aria-selected="true" class="search-mode-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all cursor-pointer" data-i18n="modeAll">全部</button>
-          <button type="button" role="tab" data-search-mode="route" aria-selected="false" class="search-mode-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer" data-i18n="modeRoute">路線編號</button>
-          <button type="button" role="tab" data-search-mode="stop" aria-selected="false" class="search-mode-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer" data-i18n="modeStop">中英文站名</button>
+        <div role="tablist" aria-label="搜尋模式" class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 self-start sm:self-stretch">
+          <button type="button" role="tab" data-search-mode="all" aria-selected="true" class="search-mode-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs transition-all cursor-pointer" data-i18n="modeAll">全部</button>
+          <button type="button" role="tab" data-search-mode="route" aria-selected="false" class="search-mode-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer" data-i18n="modeRoute">路線編號</button>
+          <button type="button" role="tab" data-search-mode="stop" aria-selected="false" class="search-mode-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer" data-i18n="modeStop">中英文站名</button>
         </div>
-      </div>
+      </form>
 
-      <!-- Quick Routes & Favorites Bar -->
+      <!-- Quick Routes & Saved Favourites Strip -->
       <div class="mt-3.5 flex flex-wrap items-center gap-2 text-xs">
-        <span class="text-slate-500 font-medium flex items-center gap-1">
+        <span class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1">
           <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500"></i>
-          <span data-i18n="quickLabel">快速查詢：</span>
+          <span data-i18n="quickLabel">熱門路線：</span>
         </span>
         <div id="quick-route-chips" class="flex flex-wrap gap-1.5"></div>
-        <div id="favorites-bar" class="hidden flex-wrap items-center gap-1.5 pl-2 border-l border-slate-200">
-          <span class="text-slate-500 font-medium flex items-center gap-1">
+        <div id="favorites-bar" class="hidden flex-wrap items-center gap-1.5 pl-2 border-l border-slate-200 dark:border-slate-700">
+          <span class="text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1">
             <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-amber-400"></i>
-            <span data-i18n="favLabel">收藏：</span>
+            <span data-i18n="favLabel">已收藏：</span>
           </span>
           <div id="favorite-chips" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
 
-      <!-- Network Error Banner (Shown only on real fetch failure; never fabricates data) -->
-      <div id="network-error-banner" class="hidden mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- Partial / Direct Mode Info Banner (Shown if KMB bulk list API returns HTTP 403 but direct route queries still work) -->
+      <div id="direct-mode-banner" class="hidden mt-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-start gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
+          <p id="direct-mode-desc">九巴總清單接口暫時限流，已自動切換為「直接路線查詢模式」：您仍可直接輸入任何路線編號（如 1A、6、968）並按「查詢」取得實時到站時間與地圖。</p>
+        </div>
+        <button id="btn-retry-catalog" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs shrink-0 transition-colors cursor-pointer">
+          重載總清單
+        </button>
+      </div>
+
+      <!-- Full Network Error Banner (Shown only when completely offline) -->
+      <div id="network-error-banner" class="hidden mt-4 p-3.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/70 text-red-800 dark:text-red-200 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-start gap-2.5">
-          <i data-lucide="wifi-off" class="w-5 h-5 text-red-600 shrink-0 mt-0.5"></i>
+          <i data-lucide="wifi-off" class="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5"></i>
           <div>
-            <p class="font-semibold" id="network-error-title">無法連接九巴開放數據伺服器 (data.etabus.gov.hk)</p>
-            <p class="text-red-700 text-xs mt-0.5" id="network-error-desc">本應用堅持不虛構巴士到站資料。請檢查網絡連線，或稍後點擊重試以載入實時數據。</p>
+            <p class="font-semibold" id="network-error-title">暫時無法連接九巴開放數據伺服器</p>
+            <p class="text-red-700 dark:text-red-300 text-xs mt-0.5" id="network-error-desc">請檢查網絡連線，或點擊右側重試按鈕以載入實時到站資料。</p>
           </div>
         </div>
         <button id="btn-retry-api" type="button" class="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold text-xs shrink-0 transition-colors cursor-pointer">
@@ -325,22 +361,21 @@
     <!-- Main 2-Column Responsive Workspace -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <!-- Left Column: Search Results / Route ETA Detail / Stop ETA Detail -->
+      <!-- Left Column: Search Results / Route ETA / Stop ETA -->
       <section aria-label="路線與到站時間列表" class="lg:col-span-6 xl:col-span-5 space-y-4">
 
-        <!-- Live Search Results Dropdown/Panel (Shown when user types a query) -->
-        <div id="search-results-panel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600" id="search-results-heading">搜尋結果</h2>
-            <span class="text-xs text-slate-500" id="search-results-count">0 項</span>
+        <!-- Live Search Results Panel -->
+        <div id="search-results-panel" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300" id="search-results-heading">搜尋結果</h2>
+            <span class="text-xs text-slate-500 dark:text-slate-400" id="search-results-count">0 項</span>
           </div>
-          <div id="search-results-list" class="divide-y divide-slate-100 max-h-[420px] overflow-y-auto custom-scroll"></div>
+          <div id="search-results-list" class="divide-y divide-slate-100 dark:divide-slate-800 max-h-[420px] overflow-y-auto custom-scroll"></div>
         </div>
 
         <!-- Route Detail & Live ETA Card -->
-        <article id="route-detail-panel" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <!-- Route Header -->
-          <div class="p-4 sm:p-5 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white">
+        <article id="route-detail-panel" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden transition-colors">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-slate-50 to-white dark:from-slate-800/60 dark:to-slate-900">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div id="route-badge" class="min-w-[64px] h-12 px-3 rounded-xl bg-[#D61F26] text-white font-extrabold text-xl flex items-center justify-center shadow-xs shrink-0">
@@ -348,24 +383,24 @@
                 </div>
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span id="route-direction-pill" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-red-100 text-red-800">往程 Outbound</span>
-                    <span id="route-service-pill" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600">班次類型 1</span>
+                    <span id="route-direction-pill" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300">往程 Outbound</span>
+                    <span id="route-service-pill" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">班次類型 1</span>
                   </div>
-                  <h2 id="route-dest-title" class="text-base sm:text-lg font-bold text-slate-900 mt-1 truncate">
+                  <h2 id="route-dest-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-1 truncate">
                     請選擇路線或搜尋站名
                   </h2>
-                  <p id="route-orig-subtitle" class="text-xs text-slate-500 truncate">
+                  <p id="route-orig-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">
                     由起點開出
                   </p>
                 </div>
               </div>
 
-              <!-- Favorite & Refresh Buttons -->
+              <!-- Favourite & Refresh Buttons -->
               <div class="flex items-center gap-1.5 shrink-0">
-                <button id="btn-favorite-route" type="button" class="p-2 rounded-xl border border-slate-200 text-slate-400 hover:text-amber-500 hover:border-amber-300 transition-colors cursor-pointer" title="收藏此路線 / Favorite">
+                <button id="btn-favorite-route" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500 hover:border-amber-300 transition-colors cursor-pointer" title="收藏此路線 / Save Route">
                   <i data-lucide="star" class="w-4 h-4"></i>
                 </button>
-                <button id="btn-refresh-eta" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer" title="手動更新到站時間">
+                <button id="btn-refresh-eta" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold transition-colors cursor-pointer" title="手動更新到站時間">
                   <i data-lucide="refresh-cw" id="refresh-icon" class="w-3.5 h-3.5"></i>
                   <span class="hidden sm:inline" data-i18n="refreshBtn">更新</span>
                 </button>
@@ -375,91 +410,93 @@
             <!-- Direction Switcher (Outbound / Inbound) -->
             <div id="direction-tabs-container" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
 
-            <!-- Service Type Selector (Shown when route has multiple service_type values) -->
+            <!-- Service Type Selector -->
             <div id="service-type-container" class="hidden mt-3 flex items-center flex-wrap gap-1.5 text-xs">
-              <span class="text-slate-500 font-medium" data-i18n="serviceTypeLabel">服務類型：</span>
+              <span class="text-slate-500 dark:text-slate-400 font-medium" data-i18n="serviceTypeLabel">服務類型：</span>
               <div id="service-type-pills" class="flex flex-wrap gap-1.5"></div>
             </div>
 
             <!-- Auto-refresh & Timestamp bar -->
-            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
               <div class="flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
                 <span id="eta-last-updated">等待載入實時數據...</span>
               </div>
               <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-                <input id="chk-auto-refresh" type="checkbox" checked class="rounded border-slate-300 text-[#D61F26] focus:ring-red-500" />
+                <input id="chk-auto-refresh" type="checkbox" checked class="rounded border-slate-300 dark:border-slate-600 text-[#D61F26] focus:ring-red-500" />
                 <span data-i18n="autoRefresh">每 30 秒自動更新</span>
               </label>
             </div>
           </div>
 
           <!-- Ordered Stop List with Live ETAs -->
-          <div id="route-stops-list" class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto custom-scroll">
-            <div class="p-8 text-center text-slate-400 text-sm">
+          <div id="route-stops-list" class="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto custom-scroll">
+            <div class="p-8 text-center text-slate-400 dark:text-slate-500 text-sm">
               <i data-lucide="bus-front" class="w-8 h-8 mx-auto mb-2 opacity-40"></i>
               <p data-i18n="loadingInitial">正在從九巴開放數據載入路線與站點...</p>
             </div>
           </div>
         </article>
 
-        <!-- Stop-Centric Detail Card (Shown when user selects a specific stop from bilingual stop search) -->
-        <article id="stop-detail-panel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="p-4 sm:p-5 border-b border-slate-200 bg-gradient-to-r from-indigo-50/60 to-white">
+        <!-- Stop-Centric Detail Card -->
+        <article id="stop-detail-panel" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden transition-colors">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-indigo-50/60 to-white dark:from-indigo-950/40 dark:to-slate-900">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-100 text-indigo-800">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300">
                   <i data-lucide="map-pin" class="w-3 h-3"></i>
                   <span data-i18n="stopDetailTag">巴士站即時到站</span>
                 </span>
-                <h2 id="stop-detail-name-tc" class="text-lg font-extrabold text-slate-900 mt-1.5 truncate">--</h2>
-                <p id="stop-detail-name-en" class="text-xs text-slate-600 truncate">--</p>
-                <p id="stop-detail-coords" class="text-[11px] text-slate-400 font-mono mt-1">--</p>
+                <h2 id="stop-detail-name-tc" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1.5 truncate">--</h2>
+                <p id="stop-detail-name-en" class="text-xs text-slate-600 dark:text-slate-400 truncate">--</p>
+                <p id="stop-detail-coords" class="text-[11px] text-slate-400 dark:text-slate-500 font-mono mt-1">--</p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button id="btn-refresh-stop-eta" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+                <button id="btn-favorite-stop" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500 hover:border-amber-300 transition-colors cursor-pointer" title="收藏此巴士站 / Save Stop">
+                  <i data-lucide="star" class="w-4 h-4"></i>
+                </button>
+                <button id="btn-refresh-stop-eta" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold transition-colors cursor-pointer">
                   <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                   <span data-i18n="refreshBtn">更新</span>
                 </button>
               </div>
             </div>
           </div>
-          <div id="stop-eta-list" class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto custom-scroll"></div>
+          <div id="stop-eta-list" class="divide-y divide-slate-100 dark:divide-slate-800 max-h-[540px] overflow-y-auto custom-scroll"></div>
         </article>
       </section>
 
-      <!-- Right Column: Sticky Interactive OpenStreetMap / Directional Route Map -->
+      <!-- Right Column: Sticky Interactive Directional Route Map -->
       <aside aria-label="巴士路線方向性地圖" class="lg:col-span-6 xl:col-span-7 lg:sticky lg:top-20 space-y-3">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <!-- Map Toolbar -->
-          <div class="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden transition-colors">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/80">
             <div class="flex items-center gap-2 min-w-0">
               <i data-lucide="map" class="w-4 h-4 text-[#D61F26] shrink-0"></i>
-              <h2 class="text-sm font-bold text-slate-900 truncate" id="map-panel-title">方向性路線地圖</h2>
-              <span id="map-direction-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-800 shrink-0">往程 O</span>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white truncate" id="map-panel-title">方向性路線地圖</h2>
+              <span id="map-direction-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300 shrink-0">往程 O</span>
             </div>
 
             <div class="flex items-center gap-1.5 flex-wrap">
-              <button id="btn-map-reverse" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
+              <button id="btn-map-reverse" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 transition-colors cursor-pointer">
                 <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
                 <span data-i18n="reverseDirBtn">反轉方向</span>
               </button>
-              <button id="btn-map-fit" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
+              <button id="btn-map-fit" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 transition-colors cursor-pointer">
                 <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                 <span data-i18n="fitBoundsBtn">全線視野</span>
               </button>
-              <button id="btn-map-basemap" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer" title="切換 OpenStreetMap / ArcGIS 街道底圖">
+              <button id="btn-map-basemap" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 transition-colors cursor-pointer" title="切換街道／地形底圖">
                 <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-                <span id="basemap-label">OSM</span>
+                <span id="basemap-label">街道地圖</span>
               </button>
             </div>
           </div>
 
-          <!-- Transparent Data-Honesty Notice Banner -->
-          <div class="px-4 py-2 bg-slate-900 text-slate-200 text-[11px] flex flex-wrap items-center justify-between gap-2">
+          <!-- Legend Bar -->
+          <div class="px-4 py-2 bg-slate-900 dark:bg-slate-950 text-slate-200 text-[11px] flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
               <i data-lucide="navigation" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
-              <span data-i18n="mapHonestyNote">站點座標源自九巴官方 API；箭頭連線依站序繪製以表達方向性（官方數據不含實際道路軌跡）。</span>
+              <span data-i18n="mapHonestyNote">箭頭連線依站序顯示行車方向（非實際道路軌跡）。</span>
             </div>
             <div class="flex items-center gap-3 shrink-0 font-medium">
               <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span data-i18n="legendStart">起點</span></span>
@@ -469,16 +506,16 @@
           </div>
 
           <!-- Leaflet Map Container -->
-          <div id="route-map" role="region" aria-label="OpenStreetMap 九巴路線方向互動地圖"></div>
+          <div id="route-map" role="region" aria-label="九巴路線方向互動地圖"></div>
         </div>
 
         <!-- Selected Stop Quick Map Context Bar -->
-        <div id="map-selected-stop-bar" class="hidden bg-white rounded-xl border border-slate-200 px-4 py-3 flex items-center justify-between gap-3 text-xs shadow-xs">
+        <div id="map-selected-stop-bar" class="hidden bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between gap-3 text-xs shadow-xs">
           <div class="min-w-0">
-            <p class="font-bold text-slate-900 truncate" id="map-stop-bar-title">--</p>
-            <p class="text-slate-500 truncate" id="map-stop-bar-sub">--</p>
+            <p class="font-bold text-slate-900 dark:text-white truncate" id="map-stop-bar-title">--</p>
+            <p class="text-slate-500 dark:text-slate-400 truncate" id="map-stop-bar-sub">--</p>
           </div>
-          <a id="map-osm-external-link" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold shrink-0 transition-colors">
+          <a id="map-osm-external-link" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold shrink-0 transition-colors">
             <span>OpenStreetMap</span>
             <i data-lucide="external-link" class="w-3 h-3"></i>
           </a>
@@ -486,228 +523,76 @@
       </aside>
     </div>
 
-    <!-- SEO & GEO Structured Content Section (Semantic, Crawl-Ready, Citation-Friendly) -->
-    <section aria-labelledby="geo-faq-title" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- GEO / FAQ Column -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">SEO &amp; GEO</span>
-            <h2 id="geo-faq-title" class="text-base sm:text-lg font-extrabold text-slate-900" data-i18n="geoFaqTitle">香港九巴實時到站數據說明與常見問題</h2>
-          </div>
+    <!-- Passenger-Friendly FAQ Section (Also powers SEO & GEO search indexing) -->
+    <section aria-labelledby="faq-title" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs p-5 sm:p-6 transition-colors">
+      <h2 id="faq-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3" data-i18n="faqTitle">常見問題與使用說明</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 open:bg-slate-50 dark:open:bg-slate-800/50" open>
+          <summary class="font-bold text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between">
+            <span>即時到站時間多久更新一次？</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-2">
+            預計到達時間直接由香港政府開放數據平台 <a href="https://data.gov.hk/tc-data/dataset/hk-td-tis_21-etakmb" target="_blank" rel="noopener noreferrer" class="text-[#D61F26] dark:text-red-400 underline font-medium">DATA.GOV.HK</a> 提供，官方每 1 分鐘內更新一次，每個方向最多顯示 3 個即將抵達班次；本頁預設每 30 秒自動重新整理。
+          </p>
+        </details>
 
-          <div class="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            <details class="group rounded-xl border border-slate-200 p-3.5 open:bg-slate-50" open>
-              <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between">
-                <span>九巴即時到站時間數據來源與更新頻率是什麼？</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
-              </summary>
-              <p class="mt-2">
-                本網頁直接連接香港特別行政區政府開放數據平台 <a href="https://data.gov.hk/tc-data/dataset/hk-td-tis_21-etakmb" target="_blank" rel="noopener noreferrer" class="text-[#D61F26] underline font-medium">DATA.GOV.HK（hk-td-tis_21-etakmb）</a> 提供的九龍巴士 (KMB) 及龍運巴士 (LWB) 公開 JSON API。預計到達時間 (ETA) 每 1 分鐘內更新一次，每個方向最多返回 3 個班次；路線列表、巴士站列表及路線-站點對照表則每日於上午 5:00 後更新一次。
-              </p>
-            </details>
-
-            <details class="group rounded-xl border border-slate-200 p-3.5 open:bg-slate-50">
-              <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between">
-                <span>如何以中英文巴士站名或路線編號查詢往返方向？</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
-              </summary>
-              <p class="mt-2">
-                您可在首頁搜尋框直接輸入路線編號（如 1A、6、968、A21），或輸入繁體中文／英文站名（如「尖沙咀」、「旺角」、「Mong Kok」、「Shatin」）。選定路線後可一鍵切換<strong>往程 (Outbound / O)</strong>與<strong>返程 (Inbound / I)</strong>，及選擇不同服務類型 (<code>service_type</code>)。
-              </p>
-            </details>
-
-            <details class="group rounded-xl border border-slate-200 p-3.5 open:bg-slate-50">
-              <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between">
-                <span>GTM、GA4 及其他廣告 Pixel 如何接駁？</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
-              </summary>
-              <p class="mt-2">
-                全站已內建標準化 <code>window.dataLayer</code> 事件層及 Google Consent Mode v2 架構。點擊右上角「GTM / GA4」即可即時檢視所有觸發事件（<code>search</code>、<code>select_route</code>、<code>switch_direction</code>、<code>select_stop</code>、<code>map_interaction</code>、<code>eta_refresh</code>），並可填入 GTM Container ID、GA4 Measurement ID、Meta Pixel 或 TikTok Pixel ID 啟用。
-              </p>
-            </details>
-          </div>
-        </div>
-
-        <!-- Verified Data Gaps Summary Column -->
-        <div class="lg:col-span-5 bg-amber-50/70 rounded-xl border border-amber-200/80 p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-extrabold text-amber-950 flex items-center gap-1.5">
-              <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
-              <span>官方數據不足項目（不作虛構 · v2 規劃）</span>
-            </h3>
-            <button id="btn-open-gaps-inline" type="button" class="text-xs font-semibold text-amber-800 underline hover:text-amber-950 cursor-pointer">查看完整清單</button>
-          </div>
-          <ul class="space-y-1.5 text-xs text-amber-900 list-disc pl-4">
-            <li><strong>無實際馬路幾何軌跡 (Polyline)</strong>：僅有站點經緯度與站序，v2 可接入運輸署 GeoJSON。</li>
-            <li><strong>無車費 / 分段收費</strong>：此數據集不含票價欄位。</li>
-            <li><strong>無頭尾班車時間表 / 班次頻率</strong>：僅提供即時 3 班 ETA 及備註。</li>
-            <li><strong>無車身實時 GPS / 載客量 / 無障礙標示</strong>。</li>
-            <li><strong>不含城巴聯營對家班次及臨時改道通告</strong>。</li>
-          </ul>
-        </div>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 open:bg-slate-50 dark:open:bg-slate-800/50" open>
+          <summary class="font-bold text-slate-900 dark:text-white cursor-pointer list-none flex items-center justify-between">
+            <span>如何收藏常用路線及巴士站？</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-2">
+            點擊路線或巴士站右上角的星號（★）即可儲存至您的瀏覽器本機空間，下次開啟網頁時可透過頂部「我的收藏」按鈕一鍵查看。
+          </p>
+        </details>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="mt-auto border-t border-slate-200 bg-white py-5 text-xs text-slate-500">
+  <!-- Clean Consumer Footer -->
+  <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 text-xs text-slate-500 dark:text-slate-400 transition-colors">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>
-        實時數據來源：<a href="https://data.gov.hk/tc-data/dataset/hk-td-tis_21-etakmb" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">香港特別行政區政府開放數據平台 DATA.GOV.HK（九龍巴士及龍運巴士）</a>
+        數據來源：<a href="https://data.gov.hk/tc-data/dataset/hk-td-tis_21-etakmb" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800 dark:hover:text-slate-200">香港特別行政區政府開放數據平台 DATA.GOV.HK（九龍巴士及龍運巴士）</a>
       </p>
-      <p>地圖圖磚：OpenStreetMap / Esri World Street Map · GTM &amp; GA4 Event-Tracking Ready</p>
+      <p>地圖資料：Esri / OpenStreetMap Contributors</p>
     </div>
   </footer>
 
-  <!-- Toast Notification -->
+  <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- MODAL 1: GTM / GA4 / Pixel Event Monitor & Configuration Drawer -->
-  <div id="modal-tracking" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex justify-end" role="dialog" aria-modal="true" aria-labelledby="modal-tracking-title">
-    <div class="bg-white w-full max-w-lg h-full flex flex-col shadow-2xl">
-      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+  <!-- SLIDE-OVER DRAWER: My Favourites (Saved Routes & Bus Stops in Local Browser) -->
+  <div id="modal-favourites" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex justify-end" role="dialog" aria-modal="true" aria-labelledby="modal-fav-title">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md h-full flex flex-col shadow-2xl border-l border-slate-200 dark:border-slate-800">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/80">
         <div class="flex items-center gap-2">
-          <i data-lucide="activity" class="w-5 h-5 text-emerald-600"></i>
-          <h2 id="modal-tracking-title" class="font-extrabold text-slate-900 text-base">GTM / GA4 / Pixel 事件追蹤中心</h2>
+          <i data-lucide="star" class="w-5 h-5 text-amber-500 fill-amber-400"></i>
+          <h2 id="modal-fav-title" class="font-extrabold text-slate-900 dark:text-white text-base" data-i18n="myFavTitle">我的收藏（路線與巴士站）</h2>
         </div>
-        <button id="btn-close-tracking" type="button" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500 cursor-pointer" aria-label="關閉">
+        <button id="btn-close-favourites" type="button" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 cursor-pointer" aria-label="關閉">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-5 text-xs">
-        <!-- Container & Pixel ID Configuration -->
-        <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <h3 class="font-bold text-slate-900 text-sm">接駁設定 (Container / Pixel IDs)</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="cfg-gtm-id" class="block font-semibold text-slate-700 mb-1">Google Tag Manager ID</label>
-              <input id="cfg-gtm-id" type="text" placeholder="GTM-XXXXXXX" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono text-xs" />
-            </div>
-            <div>
-              <label for="cfg-ga4-id" class="block font-semibold text-slate-700 mb-1">GA4 Measurement ID</label>
-              <input id="cfg-ga4-id" type="text" placeholder="G-XXXXXXXXXX" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono text-xs" />
-            </div>
-            <div>
-              <label for="cfg-meta-id" class="block font-semibold text-slate-700 mb-1">Meta (Facebook) Pixel ID</label>
-              <input id="cfg-meta-id" type="text" placeholder="123456789012345" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono text-xs" />
-            </div>
-            <div>
-              <label for="cfg-tiktok-id" class="block font-semibold text-slate-700 mb-1">TikTok / 其他 Pixel ID</label>
-              <input id="cfg-tiktok-id" type="text" placeholder="CXXXXXXXXXXXXXXX" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono text-xs" />
-            </div>
-          </div>
-
-          <!-- Consent Mode v2 Toggles -->
-          <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center gap-4">
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="cfg-consent-analytics" type="checkbox" checked class="rounded border-slate-300 text-emerald-600" />
-              <span class="font-medium text-slate-700">analytics_storage</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer">
-              <input id="cfg-consent-ads" type="checkbox" class="rounded border-slate-300 text-emerald-600" />
-              <span class="font-medium text-slate-700">ad_storage / ad_user_data</span>
-            </label>
-          </div>
-
-          <div class="flex items-center gap-2 pt-1">
-            <button id="btn-save-tracking" type="button" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer">儲存並套用設定</button>
-            <button id="btn-copy-gtm-schema" type="button" class="px-3.5 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer">複製 GA4 事件規格 JSON</button>
-          </div>
-        </div>
-
-        <!-- Live dataLayer Event Stream -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-slate-900 text-sm">即時 dataLayer 事件紀錄</h3>
-            <button id="btn-clear-events" type="button" class="text-xs text-slate-500 hover:text-red-600 font-semibold cursor-pointer">清除紀錄</button>
-          </div>
-          <div id="tracking-event-log" class="space-y-2"></div>
-        </div>
+      <!-- Storage Notice -->
+      <div class="px-5 py-2.5 bg-amber-50/70 dark:bg-amber-950/30 border-b border-amber-200/70 dark:border-amber-900/50 text-[11px] text-amber-900 dark:text-amber-200 flex items-center gap-2">
+        <i data-lucide="hard-drive" class="w-3.5 h-3.5 shrink-0"></i>
+        <span data-i18n="favStorageNote">收藏資料儲存在您本機瀏覽器（無需登入，清除瀏覽器資料將會重設）。</span>
       </div>
-    </div>
-  </div>
 
-  <!-- MODAL 2: SEO / GEO Live Inspector -->
-  <div id="modal-seo" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-seo-title">
-    <div class="bg-white w-full max-w-2xl max-h-[88vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-        <div class="flex items-center gap-2">
-          <i data-lucide="search-check" class="w-5 h-5 text-indigo-600"></i>
-          <h2 id="modal-seo-title" class="font-extrabold text-slate-900 text-base">SEO / GEO 動態中繼資料與 JSON-LD 檢查器</h2>
-        </div>
-        <button id="btn-close-seo" type="button" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500 cursor-pointer" aria-label="關閉">
-          <i data-lucide="x" class="w-5 h-5"></i>
+      <!-- Tabs: Routes vs Stops -->
+      <div class="px-5 pt-3 pb-2 flex gap-2 border-b border-slate-200 dark:border-slate-800">
+        <button type="button" data-fav-tab="routes" class="fav-tab-btn flex-1 py-2 rounded-lg text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 cursor-pointer transition-colors">
+          <span data-i18n="favTabRoutes">收藏路線</span> (<span id="fav-routes-count">0</span>)
+        </button>
+        <button type="button" data-fav-tab="stops" class="fav-tab-btn flex-1 py-2 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer transition-colors">
+          <span data-i18n="favTabStops">收藏巴士站</span> (<span id="fav-stops-count">0</span>)
         </button>
       </div>
-      <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-4 text-xs">
-        <div class="grid grid-cols-1 gap-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <div><span class="font-bold text-slate-500">Dynamic &lt;title&gt;:</span> <p id="seo-preview-title" class="font-semibold text-slate-900 mt-0.5"></p></div>
-          <div><span class="font-bold text-slate-500">Meta Description:</span> <p id="seo-preview-desc" class="text-slate-700 mt-0.5"></p></div>
-          <div><span class="font-bold text-slate-500">Canonical / Hash Route:</span> <p id="seo-preview-url" class="font-mono text-indigo-700 mt-0.5 break-all"></p></div>
-          <div><span class="font-bold text-slate-500">GEO &amp; Hreflang:</span> <p class="text-slate-700 mt-0.5"><code>geo.region=HK</code> · <code>zh-Hant-HK</code> / <code>en-HK</code> · Semantic HTML5 + <code>FAQPage</code></p></div>
-        </div>
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <h3 class="font-bold text-slate-900 text-sm">即時注入的 JSON-LD Structured Data</h3>
-            <button id="btn-copy-jsonld" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold cursor-pointer">複製 JSON-LD</button>
-          </div>
-          <pre id="seo-preview-jsonld" class="bg-slate-900 text-emerald-300 p-3.5 rounded-xl overflow-x-auto text-[11px] leading-relaxed font-mono max-h-72"></pre>
-        </div>
-        <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950">
-          <p class="font-bold mb-1">正式部署 SEO 強化建議：</p>
-          <p>若要讓 Googlebot 與 AI 搜尋引擎直接索引每條路線專屬網址（例如 <code>/route/1A/outbound</code>），建議上線時配合 Next.js / Nuxt SSR 或 Cloudflare Workers Edge Prerender 生成動態 <code>sitemap.xml</code>（涵蓋全線路線與主要巴士站）。</p>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- MODAL 3: Verified Data Limitations & v2 Roadmap -->
-  <div id="modal-gaps" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-gaps-title">
-    <div class="bg-white w-full max-w-2xl max-h-[88vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-amber-50">
-        <div class="flex items-center gap-2">
-          <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600"></i>
-          <h2 id="modal-gaps-title" class="font-extrabold text-amber-950 text-base">九巴開放數據不足報告（v2 決策參考）</h2>
-        </div>
-        <button id="btn-close-gaps" type="button" class="p-1.5 rounded-lg hover:bg-amber-200/60 text-amber-900 cursor-pointer" aria-label="關閉">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-3 text-xs sm:text-sm text-slate-700">
-        <p class="text-slate-600">本應用嚴格只使用 <a href="https://data.gov.hk/tc-data/dataset/hk-td-tis_21-etakmb" target="_blank" rel="noopener noreferrer" class="text-[#D61F26] underline font-semibold">DATA.GOV.HK 九巴及龍運實時到站數據集 (hk-td-tis_21-etakmb)</a> 實際提供的 9 個 JSON API，絕不自行捏造任何缺失欄位。以下 7 項為實測確認的數據不足之處，供您決定下個版本是否額外接入其他數據源：</p>
-        <div class="space-y-2.5">
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
-            <p class="font-bold text-slate-900">1. 無實際行車道路軌跡 (Route Polyline / Geometry)</p>
-            <p class="text-xs text-slate-600 mt-1">API 只提供各巴士站的 WGS84 經緯度 (<code>lat</code>, <code>long</code>) 與站序 (<code>seq</code>)。現版本在地圖以「站序連線＋方向箭頭」忠實呈現方向性；v2 如需貼合真實馬路轉彎走線，需額外接入運輸署「公共交通路線及收費資料 (GeoJSON)」。</p>
-          </div>
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
-            <p class="font-bold text-slate-900">2. 無車費及分段收費 (Fare &amp; Section Fares)</p>
-            <p class="text-xs text-slate-600 mt-1">數據集完全不含票價資料，v2 可整合運輸署票價 CSV/GeoJSON 數據集。</p>
-          </div>
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
-            <p class="font-bold text-slate-900">3. 無服務時間表、班次頻率及特別班次文字說明</p>
-            <p class="text-xs text-slate-600 mt-1">API 僅返回 <code>service_type</code> 數字代碼（如 1、2、3）及即時備註 (<code>rmk_tc</code>/<code>rmk_en</code>)，不含頭尾班車時間與常規班距。</p>
-          </div>
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
-            <p class="font-bold text-slate-900">4. 無巴士實時車身 GPS、載客量或低地台資訊</p>
-            <p class="text-xs text-slate-600 mt-1">僅提供未來最多 3 班車的預計到站時間 (ETA)，每 1 分鐘內更新一次，無法在地圖上標示「巴士現時車身位置」。</p>
-          </div>
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
-            <p class="font-bold text-slate-900">5. 無臨時改道及交通特別通告</p>
-            <p class="text-xs text-slate-600 mt-1">路線與站點清單每日僅更新一次（上午 5:00 後），官方註明臨時改道需查閱營辦商網頁。</p>
-          </div>
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
-            <p class="font-bold text-slate-900">6. 不含城巴 (Citybus) 聯營對家班次</p>
-            <p class="text-xs text-slate-600 mt-1">過海聯營線（如 101、104、968 等）只會顯示九巴/龍運負責的班次；v2 可同時接入城巴公開 API (<code>rt.data.gov.hk/v2/transport/citybus/</code>)。</p>
-          </div>
-          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
-            <p class="font-bold text-slate-900">7. 無巴士站地區／分區標籤 (District Tags)</p>
-            <p class="text-xs text-slate-600 mt-1">站點物件僅有 ID、三語站名及經緯度，因此現版本嚴格按真實中英文站名進行搜尋。</p>
-          </div>
-        </div>
-      </div>
+      <div id="fav-drawer-list" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-2.5"></div>
     </div>
   </div>
 
@@ -717,17 +602,19 @@
       'use strict';
 
       // =========================================================================
-      // 1. CONSTANTS & CONFIGURATION
+      // 1. CONSTANTS & SAFE LOCAL STORAGE
       // =========================================================================
       const API_BASE = 'https://data.etabus.gov.hk/v1/transport/kmb';
       const STORAGE_KEYS = {
-        FAVORITES: 'kmb_eta_favorites_v1',
-        TRACKING_CFG: 'kmb_eta_tracking_cfg_v1',
-        LANG: 'kmb_eta_lang_v1'
+        FAV_ROUTES: 'kmb_eta_favorites_v1',
+        FAV_STOPS: 'kmb_eta_fav_stops_v1',
+        LANG: 'kmb_eta_lang_v1',
+        THEME: 'kmb_eta_theme_v1',
+        CACHE_ROUTES: 'kmb_eta_cache_routes_v1',
+        CACHE_STOPS: 'kmb_eta_cache_stops_v1'
       };
       const POPULAR_CANDIDATES = ['1A', '6', '2', '968', 'A21', '74X', '269D', '270A'];
 
-      // Safe localStorage wrapper
       function safeGetStorage(key, fallback) {
         try {
           const raw = window.localStorage.getItem(key);
@@ -736,12 +623,25 @@
           return fallback;
         }
       }
+
       function safeSetStorage(key, value) {
         try {
           window.localStorage.setItem(key, JSON.stringify(value));
+          return true;
         } catch (e) {
-          // Ignore storage quota / sandbox restrictions
+          return false;
         }
+      }
+
+      function getKmbCacheDayKey() {
+        // KMB updates static lists daily after 05:00 HKT
+        const now = new Date();
+        const hktMs = now.getTime() + (now.getTimezoneOffset() + 480) * 60000;
+        const hkt = new Date(hktMs);
+        if (hkt.getHours() < 5) {
+          hkt.setDate(hkt.getDate() - 1);
+        }
+        return `${hkt.getFullYear()}-${String(hkt.getMonth() + 1).padStart(2, '0')}-${String(hkt.getDate()).padStart(2, '0')}`;
       }
 
       // =========================================================================
@@ -750,16 +650,21 @@
       const I18N = {
         tc: {
           brandTitle: '九巴即時到站',
-          brandSubtitle: 'KMB & LWB 實時到站 · OpenStreetMap 路線圖',
-          dataScopeBtn: '數據限制 / v2',
+          brandSubtitle: 'KMB & LWB 實時到站 · 方向路線地圖',
+          myFavBtn: '我的收藏',
+          myFavTitle: '我的收藏（路線與巴士站）',
+          favStorageNote: '收藏資料儲存在您本機瀏覽器（無需登入，清除瀏覽器資料將會重設）。',
+          favTabRoutes: '收藏路線',
+          favTabStops: '收藏巴士站',
           heroHeading: '九巴 / 龍運即時路線到站查詢',
-          heroSub: '輸入路線編號（如 1A、6、968、A21）或中英文巴士站名（如 尖沙咀、Mong Kok、沙田）即時查詢',
+          heroSub: '輸入路線編號（如 1A、6、968、A21）按 Enter 查詢，或輸入中英文巴士站名（如 尖沙咀、Mong Kok）',
           searchPlaceholder: '搜尋路線編號（1A, 968）或中英文站名（尖沙咀, Mong Kok）...',
+          searchGoBtn: '查詢',
           modeAll: '全部',
           modeRoute: '路線編號',
           modeStop: '中英文站名',
-          quickLabel: '快速查詢：',
-          favLabel: '收藏：',
+          quickLabel: '熱門路線：',
+          favLabel: '已收藏：',
           refreshBtn: '更新',
           serviceTypeLabel: '服務類型：',
           autoRefresh: '每 30 秒自動更新',
@@ -767,11 +672,11 @@
           stopDetailTag: '巴士站即時到站',
           reverseDirBtn: '反轉方向',
           fitBoundsBtn: '全線視野',
-          mapHonestyNote: '站點座標源自九巴官方 API；箭頭連線依站序繪製以表達方向性（官方數據不含實際道路軌跡）。',
+          mapHonestyNote: '箭頭連線依站序顯示行車方向（非實際道路軌跡）。',
           legendStart: '起點',
           legendOutbound: '往程',
           legendInbound: '返程',
-          geoFaqTitle: '香港九巴實時到站數據說明與常見問題',
+          faqTitle: '常見問題與使用說明',
           outbound: '往程 Outbound',
           inbound: '返程 Inbound',
           toPrefix: '往 ',
@@ -779,27 +684,30 @@
           arriving: '即將抵達',
           mins: '分鐘',
           noEta: '暫無班次資料',
-          scheduled: '原定班次',
           regularService: '常規班次',
           specialService: '特別班次',
-          stopsCount: '個站',
-          focusMap: '地圖定位',
           apiConnected: '已連接九巴實時數據',
+          apiDirectMode: '直接路線查詢模式',
           apiLoading: '正在連接九巴開放數據...',
           apiOffline: '無法連接九巴伺服器',
           langSwitchLabel: 'EN'
         },
         en: {
           brandTitle: 'KMB Live ETA',
-          brandSubtitle: 'KMB & LWB Real-Time Arrivals · OpenStreetMap',
-          dataScopeBtn: 'Data Scope / v2',
+          brandSubtitle: 'KMB & LWB Real-Time Arrivals · Route Map',
+          myFavBtn: 'Favourites',
+          myFavTitle: 'My Favourites (Routes & Stops)',
+          favStorageNote: 'Saved locally in your browser (no sign-in required; clearing site data resets it).',
+          favTabRoutes: 'Routes',
+          favTabStops: 'Bus Stops',
           heroHeading: 'KMB & LWB Real-Time Bus ETA Lookup',
-          heroSub: 'Search by route number (e.g. 1A, 6, 968, A21) or Chinese/English stop name (e.g. Mong Kok, 尖沙咀, Shatin)',
+          heroSub: 'Enter a route number (e.g. 1A, 6, 968, A21) and press Enter, or search Chinese/English stop names',
           searchPlaceholder: 'Search route (1A, 968) or stop name (Mong Kok, 尖沙咀)...',
+          searchGoBtn: 'Go',
           modeAll: 'All',
           modeRoute: 'Route No.',
           modeStop: 'Stop Name',
-          quickLabel: 'Quick:',
+          quickLabel: 'Popular:',
           favLabel: 'Saved:',
           refreshBtn: 'Refresh',
           serviceTypeLabel: 'Service Type:',
@@ -808,11 +716,11 @@
           stopDetailTag: 'Stop Live Arrivals',
           reverseDirBtn: 'Reverse Direction',
           fitBoundsBtn: 'Fit Route',
-          mapHonestyNote: 'Stop coordinates from KMB API; directional arrows connect stops in sequence (road polyline not in dataset).',
+          mapHonestyNote: 'Arrows follow official stop sequence (not actual road geometry).',
           legendStart: 'Origin',
           legendOutbound: 'Outbound',
           legendInbound: 'Inbound',
-          geoFaqTitle: 'Hong Kong KMB Real-Time Data Guide & FAQ',
+          faqTitle: 'FAQ & Quick Guide',
           outbound: 'Outbound (O)',
           inbound: 'Inbound (I)',
           toPrefix: 'To ',
@@ -820,12 +728,10 @@
           arriving: 'Arriving',
           mins: 'min',
           noEta: 'No ETA available',
-          scheduled: 'Scheduled',
           regularService: 'Regular',
           specialService: 'Special',
-          stopsCount: 'stops',
-          focusMap: 'Locate',
           apiConnected: 'KMB Live API Connected',
+          apiDirectMode: 'Direct Route Lookup Mode',
           apiLoading: 'Connecting to KMB Open Data...',
           apiOffline: 'Unable to reach KMB API',
           langSwitchLabel: '繁體'
@@ -837,38 +743,13 @@
       }
 
       // =========================================================================
-      // 3. GTM / GA4 / META PIXEL / TIKTOK PIXEL TRACKING LAYER
+      // 3. HEADLESS GTM / GA4 / PIXEL TRACKING LAYER (ZERO PERSONAL KEYS)
       // =========================================================================
       const KMBTracking = {
-        config: safeGetStorage(STORAGE_KEYS.TRACKING_CFG, {
-          gtmId: '',
-          ga4Id: '',
-          metaPixelId: '',
-          tiktokPixelId: '',
-          consentAnalytics: true,
-          consentAds: false
-        }),
+        config: window.KMB_TRACKING_CONFIG || {},
         injected: { gtm: false, ga4: false, meta: false, tiktok: false },
-        eventLog: [],
 
         init() {
-          this.applyConsent();
-          this.injectConfiguredTags();
-        },
-
-        applyConsent() {
-          if (typeof window.gtag === 'function') {
-            window.gtag('consent', 'update', {
-              analytics_storage: this.config.consentAnalytics ? 'granted' : 'denied',
-              ad_storage: this.config.consentAds ? 'granted' : 'denied',
-              ad_user_data: this.config.consentAds ? 'granted' : 'denied',
-              ad_personalization: this.config.consentAds ? 'granted' : 'denied'
-            });
-          }
-        },
-
-        injectConfiguredTags() {
-          // Only inject when valid production-style IDs are provided
           const gtmId = (this.config.gtmId || '').trim();
           if (/^GTM-[A-Z0-9]+$/i.test(gtmId) && !this.injected.gtm) {
             this.injected.gtm = true;
@@ -917,18 +798,16 @@
             event: eventName,
             app_name: 'kmb_live_eta_webapp',
             ui_language: state.lang,
+            theme_mode: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
             timestamp_iso: new Date().toISOString()
           }, params || {});
 
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push(payload);
 
-          // Forward to GA4 gtag if configured
           if (this.config.ga4Id && typeof window.gtag === 'function' && this.config.consentAnalytics) {
             window.gtag('event', eventName, params || {});
           }
-
-          // Forward key events to Meta Pixel if configured and ad consent granted
           if (this.config.metaPixelId && typeof window.fbq === 'function' && this.config.consentAds) {
             if (eventName === 'search') {
               window.fbq('track', 'Search', { search_string: params.search_term || '' });
@@ -936,29 +815,6 @@
               window.fbq('trackCustom', eventName, params || {});
             }
           }
-
-          this.eventLog.unshift(payload);
-          if (this.eventLog.length > 60) this.eventLog.pop();
-          renderTrackingBadgeAndLog();
-        },
-
-        getSchemaSpec() {
-          return {
-            gtm_container_ready: true,
-            consent_mode_v2: true,
-            events: [
-              { event: 'virtual_page_view', params: ['page_title', 'page_location', 'page_type', 'route_number', 'bound'] },
-              { event: 'search', params: ['search_term', 'search_type', 'results_count'] },
-              { event: 'select_route', params: ['route_number', 'bound', 'service_type', 'orig_tc', 'dest_tc'] },
-              { event: 'switch_direction', params: ['route_number', 'from_bound', 'to_bound', 'service_type'] },
-              { event: 'select_stop', params: ['stop_id', 'stop_name_tc', 'stop_name_en', 'route_number', 'seq'] },
-              { event: 'eta_refresh', params: ['trigger', 'route_number', 'stop_id', 'eta_count'] },
-              { event: 'map_interaction', params: ['action', 'route_number', 'bound', 'basemap'] },
-              { event: 'toggle_favorite', params: ['action', 'route_number', 'bound', 'service_type'] },
-              { event: 'language_change', params: ['language'] },
-              { event: 'consent_update', params: ['analytics_storage', 'ad_storage'] }
-            ]
-          };
         }
       };
       window.KMBTracking = KMBTracking;
@@ -972,19 +828,22 @@
         routesByNumber: new Map(),
         stops: [],
         stopMap: new Map(),
-        searchMode: 'all', // 'all' | 'route' | 'stop'
+        catalogLoaded: false,
+        stopsLoaded: false,
+        searchMode: 'all',
         searchQuery: '',
-        activeView: 'route', // 'route' | 'stop'
-        selectedRoute: null, // { route, bound, service_type, orig_tc, dest_tc, orig_en, dest_en }
-        selectedRouteStops: [], // [{ seq, stop, name_tc, name_en, lat, long }]
-        selectedRouteEtas: new Map(), // key: `${dir}_${seq}` -> Array of ETA entries
+        activeView: 'route',
+        selectedRoute: null,
+        selectedRouteStops: [],
+        selectedRouteEtas: new Map(),
         selectedStop: null,
         selectedStopEtas: [],
         activeStopSeq: null,
-        favorites: safeGetStorage(STORAGE_KEYS.FAVORITES, []),
+        favRoutes: safeGetStorage(STORAGE_KEYS.FAV_ROUTES, []),
+        favStops: safeGetStorage(STORAGE_KEYS.FAV_STOPS, []),
+        favDrawerTab: 'routes',
         autoRefresh: true,
         refreshTimerId: null,
-        apiOnline: false,
         map: null,
         tileLayer: null,
         routeLayerGroup: null,
@@ -996,10 +855,10 @@
       // 5. DOM REFERENCES
       // =========================================================================
       const dom = {
+        searchForm: document.getElementById('search-form'),
         searchInput: document.getElementById('search-input'),
         btnClearSearch: document.getElementById('btn-clear-search'),
         searchResultsPanel: document.getElementById('search-results-panel'),
-        searchResultsHeading: document.getElementById('search-results-heading'),
         searchResultsCount: document.getElementById('search-results-count'),
         searchResultsList: document.getElementById('search-results-list'),
         quickRouteChips: document.getElementById('quick-route-chips'),
@@ -1007,7 +866,11 @@
         favoriteChips: document.getElementById('favorite-chips'),
         apiStatusDot: document.getElementById('api-status-dot'),
         apiStatusText: document.getElementById('api-status-text'),
+        directModeBanner: document.getElementById('direct-mode-banner'),
+        btnRetryCatalog: document.getElementById('btn-retry-catalog'),
         networkErrorBanner: document.getElementById('network-error-banner'),
+        networkErrorTitle: document.getElementById('network-error-title'),
+        networkErrorDesc: document.getElementById('network-error-desc'),
         btnRetryApi: document.getElementById('btn-retry-api'),
 
         routeDetailPanel: document.getElementById('route-detail-panel'),
@@ -1030,6 +893,7 @@
         stopDetailNameTc: document.getElementById('stop-detail-name-tc'),
         stopDetailNameEn: document.getElementById('stop-detail-name-en'),
         stopDetailCoords: document.getElementById('stop-detail-coords'),
+        btnFavoriteStop: document.getElementById('btn-favorite-stop'),
         btnRefreshStopEta: document.getElementById('btn-refresh-stop-eta'),
         stopEtaList: document.getElementById('stop-eta-list'),
 
@@ -1044,42 +908,21 @@
         mapStopBarSub: document.getElementById('map-stop-bar-sub'),
         mapOsmExternalLink: document.getElementById('map-osm-external-link'),
 
+        btnThemeToggle: document.getElementById('btn-theme-toggle'),
         btnLangToggle: document.getElementById('btn-lang-toggle'),
         langLabel: document.getElementById('lang-label'),
-        btnOpenSeo: document.getElementById('btn-open-seo'),
-        btnOpenTracking: document.getElementById('btn-open-tracking'),
-        btnOpenGaps: document.getElementById('btn-open-gaps'),
-        btnOpenGapsInline: document.getElementById('btn-open-gaps-inline'),
-        eventCountBadge: document.getElementById('event-count-badge'),
-
-        modalTracking: document.getElementById('modal-tracking'),
-        btnCloseTracking: document.getElementById('btn-close-tracking'),
-        cfgGtmId: document.getElementById('cfg-gtm-id'),
-        cfgGa4Id: document.getElementById('cfg-ga4-id'),
-        cfgMetaId: document.getElementById('cfg-meta-id'),
-        cfgTiktokId: document.getElementById('cfg-tiktok-id'),
-        cfgConsentAnalytics: document.getElementById('cfg-consent-analytics'),
-        cfgConsentAds: document.getElementById('cfg-consent-ads'),
-        btnSaveTracking: document.getElementById('btn-save-tracking'),
-        btnCopyGtmSchema: document.getElementById('btn-copy-gtm-schema'),
-        btnClearEvents: document.getElementById('btn-clear-events'),
-        trackingEventLog: document.getElementById('tracking-event-log'),
-
-        modalSeo: document.getElementById('modal-seo'),
-        btnCloseSeo: document.getElementById('btn-close-seo'),
-        seoPreviewTitle: document.getElementById('seo-preview-title'),
-        seoPreviewDesc: document.getElementById('seo-preview-desc'),
-        seoPreviewUrl: document.getElementById('seo-preview-url'),
-        seoPreviewJsonld: document.getElementById('seo-preview-jsonld'),
-        btnCopyJsonld: document.getElementById('btn-copy-jsonld'),
-
-        modalGaps: document.getElementById('modal-gaps'),
-        btnCloseGaps: document.getElementById('btn-close-gaps'),
+        btnOpenFavourites: document.getElementById('btn-open-favourites'),
+        favCountBadge: document.getElementById('fav-count-badge'),
+        modalFavourites: document.getElementById('modal-favourites'),
+        btnCloseFavourites: document.getElementById('btn-close-favourites'),
+        favRoutesCount: document.getElementById('fav-routes-count'),
+        favStopsCount: document.getElementById('fav-stops-count'),
+        favDrawerList: document.getElementById('fav-drawer-list'),
         toastContainer: document.getElementById('toast-container')
       };
 
       // =========================================================================
-      // 6. HELPERS (HTML Escape, Toast, Clipboard, Time Formatting, Bearing)
+      // 6. HELPERS
       // =========================================================================
       function escapeHtml(str) {
         if (str === null || str === undefined) return '';
@@ -1097,7 +940,7 @@
           ? 'bg-red-600 text-white'
           : type === 'success'
             ? 'bg-emerald-600 text-white'
-            : 'bg-slate-900 text-white';
+            : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900';
         el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold ${color} transition-all`;
         el.textContent = message;
         dom.toastContainer.appendChild(el);
@@ -1105,32 +948,6 @@
           el.style.opacity = '0';
           setTimeout(() => el.remove(), 250);
         }, 2800);
-      }
-
-      function copyTextToClipboard(text, successMsg) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text)
-            .then(() => showToast(successMsg, 'success'))
-            .catch(() => fallbackCopy(text, successMsg));
-        } else {
-          fallbackCopy(text, successMsg);
-        }
-      }
-
-      function fallbackCopy(text, successMsg) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast(successMsg, 'success');
-        } catch (e) {
-          showToast('複製失敗，請手動選取複製', 'error');
-        }
       }
 
       function formatEtaMinutes(isoStr) {
@@ -1158,16 +975,20 @@
         return bound === 'I' ? 'inbound' : 'outbound';
       }
 
+      function sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+      }
+
       // =========================================================================
       // 7. DYNAMIC SEO & GEO METADATA + JSON-LD UPDATER
       // =========================================================================
       function updateSeoAndGeoMetadata(context) {
         const baseUrl = window.location.origin && window.location.origin !== 'null'
           ? window.location.origin + window.location.pathname
-          : 'https://example.com/';
+          : '';
 
-        let title = '九巴即時到站時間查詢 | KMB Real-Time Bus ETA & OpenStreetMap 路線圖';
-        let desc = '免費查詢九龍巴士 (KMB) 及龍運巴士 (LWB) 實時預計到達時間 (ETA)。支援路線編號及中英文巴士站名即時搜尋、往返方向切換及 OpenStreetMap 方向性路線圖。';
+        let title = '九巴即時到站時間查詢 | KMB Real-Time Bus ETA & 路線地圖';
+        let desc = '免費查詢九龍巴士 (KMB) 及龍運巴士 (LWB) 實時預計到達時間 (ETA)。支援路線編號及中英文巴士站名即時搜尋、往返方向切換及方向性路線地圖。';
         let hashPath = '';
         let dynamicEntity = null;
 
@@ -1175,8 +996,8 @@
           const r = context.routeObj;
           const dirTc = r.bound === 'I' ? '返程' : '往程';
           const dirEn = r.bound === 'I' ? 'Inbound' : 'Outbound';
-          title = `九巴 ${r.route} 即時到站 (${dirTc}往${r.dest_tc}) | KMB ${r.route} to ${r.dest_en} ETA & Map`;
-          desc = `查詢九巴/龍運路線 ${r.route}（${dirTc}：由 ${r.orig_tc} 往 ${r.dest_tc} / ${r.orig_en} to ${r.dest_en}）各巴士站實時預計到達時間與 OpenStreetMap 方向性路線圖。`;
+          title = `九巴 ${r.route} 即時到站 (${dirTc}往${r.dest_tc}) | KMB ${r.route} to ${r.dest_en} ETA`;
+          desc = `查詢九巴/龍運路線 ${r.route}（${dirTc}：由 ${r.orig_tc} 往 ${r.dest_tc}）各巴士站實時預計到達時間與方向性路線地圖。`;
           hashPath = `#/route/${encodeURIComponent(r.route)}/${encodeURIComponent(r.bound)}/${encodeURIComponent(r.service_type)}`;
           dynamicEntity = {
             '@type': 'BusTrip',
@@ -1189,7 +1010,7 @@
         } else if (context && context.type === 'stop' && context.stopObj) {
           const s = context.stopObj;
           title = `${s.name_tc} (${s.name_en}) 九巴即時到站時間 | KMB Stop ETA`;
-          desc = `即時查詢香港巴士站「${s.name_tc} / ${s.name_en}」所有途經九巴及龍運巴士路線的預計到達時間 (ETA) 與地圖位置。`;
+          desc = `即時查詢香港巴士站「${s.name_tc} / ${s.name_en}」所有途經九巴及龍運巴士路線的預計到達時間 (ETA)。`;
           hashPath = `#/stop/${encodeURIComponent(s.stop)}`;
           dynamicEntity = {
             '@type': 'BusStop',
@@ -1209,69 +1030,41 @@
         const metaDesc = document.querySelector('meta[name="description"]');
         if (metaDesc) metaDesc.setAttribute('content', desc);
         const canonical = document.getElementById('seo-canonical');
-        if (canonical) canonical.setAttribute('href', fullUrl);
+        if (canonical && fullUrl) canonical.setAttribute('href', fullUrl);
         const ogTitle = document.getElementById('og-title');
         if (ogTitle) ogTitle.setAttribute('content', title);
         const ogDesc = document.getElementById('og-description');
         if (ogDesc) ogDesc.setAttribute('content', desc);
         const ogUrl = document.getElementById('og-url');
-        if (ogUrl) ogUrl.setAttribute('content', fullUrl);
+        if (ogUrl && fullUrl) ogUrl.setAttribute('content', fullUrl);
         const twTitle = document.getElementById('tw-title');
         if (twTitle) twTitle.setAttribute('content', title);
         const twDesc = document.getElementById('tw-description');
         if (twDesc) twDesc.setAttribute('content', desc);
 
-        // Update hash without triggering infinite loop
         if (hashPath && window.location.hash !== hashPath) {
-          try {
-            window.history.replaceState(null, '', hashPath);
-          } catch (e) {
-            // Fallback in restricted sandbox frames
-          }
+          try { window.history.replaceState(null, '', hashPath); } catch (e) {}
         }
 
-        // Update JSON-LD @graph
         const jsonLdEl = document.getElementById('dynamic-jsonld');
         if (jsonLdEl) {
           const graph = [
             {
               '@type': 'WebApplication',
-              '@id': baseUrl + '#webapp',
               'name': '九巴即時到站時間查詢 (KMB Live ETA)',
               'applicationCategory': 'TravelApplication',
               'operatingSystem': 'Web',
               'inLanguage': ['zh-Hant-HK', 'en-HK'],
               'areaServed': { '@type': 'Place', 'name': 'Hong Kong' }
-            },
-            {
-              '@type': 'BreadcrumbList',
-              'itemListElement': [
-                { '@type': 'ListItem', 'position': 1, 'name': '九巴即時到站首頁', 'item': baseUrl },
-                ...(dynamicEntity ? [{ '@type': 'ListItem', 'position': 2, 'name': dynamicEntity.name, 'item': fullUrl }] : [])
-              ]
-            },
-            {
-              '@type': 'FAQPage',
-              'mainEntity': [
-                {
-                  '@type': 'Question',
-                  'name': '九巴即時到站時間數據來源是什麼？更新頻率多久？',
-                  'acceptedAnswer': {
-                    '@type': 'Answer',
-                    'text': '數據直連香港政府開放數據平台 DATA.GOV.HK (hk-td-tis_21-etakmb)。ETA 每 1 分鐘內更新一次，每個方向最多顯示 3 個班次；路線與站點清單每日更新一次。'
-                  }
-                }
-              ]
             }
           ];
           if (dynamicEntity) graph.push(dynamicEntity);
-          jsonLdEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+          jsonLdEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
         }
 
-        // Track virtual pageview for GA4/GTM
         KMBTracking.track('virtual_page_view', {
           page_title: title,
-          page_location: fullUrl,
+          page_location: fullUrl || window.location.href,
           page_type: context ? context.type : 'home',
           route_number: context && context.routeObj ? context.routeObj.route : undefined,
           bound: context && context.routeObj ? context.routeObj.bound : undefined,
@@ -1280,7 +1073,7 @@
       }
 
       // =========================================================================
-      // 8. LEAFLET MAP (OpenStreetMap + ArcGIS Fallback + Directional Arrows)
+      // 8. LEAFLET MAP (DIRECTIONAL ARROWS & NUMBERED STOPS)
       // =========================================================================
       function initMap() {
         if (state.map || typeof window.L === 'undefined') return;
@@ -1296,22 +1089,20 @@
       function setMapBasemap(mode, trackEvent) {
         if (!state.map) return;
         state.basemap = mode;
-        if (state.tileLayer) {
-          state.map.removeLayer(state.tileLayer);
-        }
+        if (state.tileLayer) state.map.removeLayer(state.tileLayer);
 
         if (mode === 'topo') {
           state.tileLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
             maxZoom: 19,
             attribution: 'Tiles &copy; Esri &mdash; Esri China (Hong Kong), OpenStreetMap contributors'
           });
-          dom.basemapLabel.textContent = '地形底圖';
+          dom.basemapLabel.textContent = state.lang === 'en' ? 'Topo Map' : '地形底圖';
         } else {
           state.tileLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
             maxZoom: 19,
             attribution: 'Tiles &copy; Esri &mdash; Esri China (Hong Kong), OpenStreetMap contributors'
           });
-          dom.basemapLabel.textContent = '街道地圖';
+          dom.basemapLabel.textContent = state.lang === 'en' ? 'Street Map' : '街道地圖';
         }
 
         state.tileLayer.addTo(state.map);
@@ -1338,21 +1129,10 @@
 
         const latLngs = validStops.map(s => [s.lat, s.long]);
 
-        // 1. Directional sequence polyline (transparently dashed-outline + solid core)
-        window.L.polyline(latLngs, {
-          color: '#FFFFFF',
-          weight: 7,
-          opacity: 0.85
-        }).addTo(state.routeLayerGroup);
+        window.L.polyline(latLngs, { color: '#FFFFFF', weight: 7, opacity: 0.85 }).addTo(state.routeLayerGroup);
+        window.L.polyline(latLngs, { color: lineColor, weight: 4, opacity: 0.9, dashArray: '8, 6' }).addTo(state.routeLayerGroup);
 
-        window.L.polyline(latLngs, {
-          color: lineColor,
-          weight: 4,
-          opacity: 0.9,
-          dashArray: '8, 6'
-        }).addTo(state.routeLayerGroup);
-
-        // 2. Directional chevron arrows along route segments to make direction unmistakable
+        // Directional chevron arrows
         const step = Math.max(1, Math.floor(validStops.length / 14));
         for (let i = 0; i < validStops.length - 1; i += step) {
           const a = validStops[i];
@@ -1372,7 +1152,7 @@
           window.L.marker([midLat, midLng], { icon: arrowIcon, interactive: false }).addTo(state.routeLayerGroup);
         }
 
-        // 3. Numbered Stop Markers (Origin green, Destination dark crimson/blue, intermediates numbered)
+        // Numbered stop markers
         validStops.forEach((s, idx) => {
           const isStart = idx === 0;
           const isEnd = idx === validStops.length - 1;
@@ -1409,25 +1189,25 @@
       function buildStopPopupHtml(s) {
         const key = `${state.selectedRoute.bound}_${s.seq}`;
         const etas = state.selectedRouteEtas.get(key) || [];
-        let etaHtml = `<div style="color:#64748B;font-size:11px;margin-top:4px;">${escapeHtml(t('noEta'))}</div>`;
+        let etaHtml = `<div style="opacity:0.7;font-size:11px;margin-top:4px;">${escapeHtml(t('noEta'))}</div>`;
         if (etas.length) {
           etaHtml = '<div style="margin-top:6px;display:flex;flex-direction:column;gap:3px;">' + etas.slice(0, 3).map((e, idx) => {
             const parsed = formatEtaMinutes(e.eta);
             const rmk = state.lang === 'en' ? (e.rmk_en || '') : (e.rmk_tc || '');
             if (!parsed) {
-              return `<div style="font-size:11px;color:#475569;">${escapeHtml(rmk || t('noEta'))}</div>`;
+              return `<div style="font-size:11px;opacity:0.8;">${escapeHtml(rmk || t('noEta'))}</div>`;
             }
             const minsLabel = parsed.mins <= 0 ? t('arriving') : `${parsed.mins} ${t('mins')}`;
             return `<div style="font-size:12px;display:flex;justify-content:space-between;gap:8px;">
-              <strong style="color:${idx === 0 ? '#D61F26' : '#0F172A'};">${escapeHtml(minsLabel)}</strong>
-              <span style="color:#64748B;">${escapeHtml(parsed.clock)} ${rmk ? `(${escapeHtml(rmk)})` : ''}</span>
+              <strong style="color:${idx === 0 ? '#D61F26' : 'inherit'};">${escapeHtml(minsLabel)}</strong>
+              <span style="opacity:0.75;">${escapeHtml(parsed.clock)} ${rmk ? `(${escapeHtml(rmk)})` : ''}</span>
             </div>`;
           }).join('') + '</div>';
         }
         return `<div style="min-width:180px;font-family:Inter,sans-serif;">
-          <div style="font-size:10px;font-weight:700;color:#64748B;text-transform:uppercase;">#${escapeHtml(s.seq)} · ${escapeHtml(state.selectedRoute.route)}</div>
-          <div style="font-size:13px;font-weight:800;color:#0F172A;margin-top:2px;">${escapeHtml(s.name_tc)}</div>
-          <div style="font-size:11px;color:#475569;">${escapeHtml(s.name_en)}</div>
+          <div style="font-size:10px;font-weight:700;opacity:0.7;text-transform:uppercase;">#${escapeHtml(s.seq)} · ${escapeHtml(state.selectedRoute.route)}</div>
+          <div style="font-size:13px;font-weight:800;margin-top:2px;">${escapeHtml(s.name_tc)}</div>
+          <div style="font-size:11px;opacity:0.75;">${escapeHtml(s.name_en)}</div>
           ${etaHtml}
         </div>`;
       }
@@ -1448,8 +1228,8 @@
         });
         const marker = window.L.marker([lat, lng], { icon: pinIcon }).addTo(state.routeLayerGroup);
         marker.bindPopup(`<div style="font-family:Inter,sans-serif;">
-          <div style="font-weight:800;font-size:13px;color:#0F172A;">${escapeHtml(stopObj.name_tc)}</div>
-          <div style="font-size:11px;color:#475569;">${escapeHtml(stopObj.name_en)}</div>
+          <div style="font-weight:800;font-size:13px;">${escapeHtml(stopObj.name_tc)}</div>
+          <div style="font-size:11px;opacity:0.75;">${escapeHtml(stopObj.name_en)}</div>
         </div>`).openPopup();
 
         state.map.setView([lat, lng], 16);
@@ -1467,94 +1247,222 @@
       }
 
       function updateMapSelectedStopBar(stopObj) {
-        if (!stopObj) {
+        if (!stopObj || isNaN(stopObj.lat) || isNaN(stopObj.long)) {
           dom.mapSelectedStopBar.classList.add('hidden');
           return;
         }
         dom.mapSelectedStopBar.classList.remove('hidden');
         dom.mapStopBarTitle.textContent = `${stopObj.name_tc} · ${stopObj.name_en}`;
-        dom.mapStopBarSub.textContent = `WGS84: ${Number(stopObj.lat).toFixed(5)}, ${Number(stopObj.long).toFixed(5)} · ID: ${stopObj.stop}`;
+        dom.mapStopBarSub.textContent = `WGS84: ${Number(stopObj.lat).toFixed(5)}, ${Number(stopObj.long).toFixed(5)}`;
         dom.mapOsmExternalLink.href = `https://www.openstreetmap.org/?mlat=${encodeURIComponent(stopObj.lat)}&mlon=${encodeURIComponent(stopObj.long)}#map=17/${encodeURIComponent(stopObj.lat)}/${encodeURIComponent(stopObj.long)}`;
       }
 
       // =========================================================================
-      // 9. KMB OPEN DATA API CLIENT (STRICTLY LIVE — ZERO FABRICATED DATA)
+      // 9. RESILIENT KMB API CLIENT (Handles Azure Front Door 403 + Daily Cache + Direct Mode)
       // =========================================================================
-      async function fetchJson(url) {
-        const res = await fetch(url, { mode: 'cors' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
+      async function fetchJsonWithRetry(url, retries = 2) {
+        let lastErr = null;
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          try {
+            const res = await fetch(url, { referrerPolicy: 'no-referrer' });
+            if (res.ok) return await res.json();
+            lastErr = new Error(`HTTP ${res.status}`);
+            if (res.status === 404 || res.status === 422) throw lastErr;
+          } catch (err) {
+            lastErr = err;
+          }
+          if (attempt < retries) {
+            await sleep(450 * (attempt + 1));
+          }
+        }
+        throw lastErr || new Error('Network error');
       }
 
       function setApiStatus(status, text) {
         dom.apiStatusText.textContent = text;
         dom.apiStatusDot.className = 'w-2 h-2 rounded-full ' + (
           status === 'online' ? 'bg-emerald-500 live-dot' :
+          status === 'direct' ? 'bg-amber-500 live-dot' :
           status === 'error' ? 'bg-red-500' : 'bg-amber-400'
         );
+      }
+
+      function ingestRoutesList(list) {
+        state.routes = Array.isArray(list) ? list : [];
+        state.routesByNumber.clear();
+        state.routes.forEach(r => {
+          const key = r.route.toUpperCase();
+          if (!state.routesByNumber.has(key)) state.routesByNumber.set(key, []);
+          state.routesByNumber.get(key).push(r);
+        });
+      }
+
+      function ingestStopsList(list) {
+        state.stops = Array.isArray(list) ? list : [];
+        state.stopMap.clear();
+        state.stops.forEach(s => {
+          state.stopMap.set(s.stop, {
+            stop: s.stop,
+            name_tc: s.name_tc || '',
+            name_en: s.name_en || '',
+            name_sc: s.name_sc || '',
+            lat: parseFloat(s.lat),
+            long: parseFloat(s.long)
+          });
+        });
       }
 
       async function loadInitialCatalog() {
         setApiStatus('loading', t('apiLoading'));
         dom.networkErrorBanner.classList.add('hidden');
+        dom.directModeBanner.classList.add('hidden');
 
+        // Always render quick route chips immediately so user can click any popular route
+        renderQuickRouteChips();
+        renderFavoritesBar();
+        updateFavCounts();
+
+        const dayKey = getKmbCacheDayKey();
+        let routesOk = false;
+        let stopsOk = false;
+
+        // 1. Try cached routes first, otherwise fetch /route/ sequentially (avoids parallel WAF triggers)
+        const cachedRoutes = safeGetStorage(STORAGE_KEYS.CACHE_ROUTES, null);
+        if (cachedRoutes && cachedRoutes.day === dayKey && Array.isArray(cachedRoutes.data) && cachedRoutes.data.length) {
+          ingestRoutesList(cachedRoutes.data);
+          routesOk = true;
+        } else {
+          try {
+            const routeRes = await fetchJsonWithRetry(`${API_BASE}/route/`, 2);
+            if (Array.isArray(routeRes.data) && routeRes.data.length) {
+              ingestRoutesList(routeRes.data);
+              safeSetStorage(STORAGE_KEYS.CACHE_ROUTES, { day: dayKey, data: routeRes.data });
+              routesOk = true;
+            }
+          } catch (e) {
+            routesOk = false;
+          }
+        }
+
+        // 2. Try cached stops first, otherwise fetch /stop after a brief pause
+        const cachedStops = safeGetStorage(STORAGE_KEYS.CACHE_STOPS, null);
+        if (cachedStops && cachedStops.day === dayKey && Array.isArray(cachedStops.data) && cachedStops.data.length) {
+          ingestStopsList(cachedStops.data);
+          stopsOk = true;
+        } else {
+          if (!routesOk) await sleep(200);
+          try {
+            const stopRes = await fetchJsonWithRetry(`${API_BASE}/stop`, 2);
+            if (Array.isArray(stopRes.data) && stopRes.data.length) {
+              ingestStopsList(stopRes.data);
+              safeSetStorage(STORAGE_KEYS.CACHE_STOPS, { day: dayKey, data: stopRes.data });
+              stopsOk = true;
+            }
+          } catch (e) {
+            stopsOk = false;
+          }
+        }
+
+        state.catalogLoaded = routesOk;
+        state.stopsLoaded = stopsOk;
+
+        if (routesOk && stopsOk) {
+          setApiStatus('online', `${t('apiConnected')} (${state.routes.length} · ${state.stops.length})`);
+        } else if (routesOk || stopsOk) {
+          setApiStatus('direct', t('apiDirectMode'));
+          dom.directModeBanner.classList.remove('hidden');
+        }
+
+        // Attempt to open hash route/stop, or default to 1A via direct or catalog lookup
+        if (!restoreFromHash()) {
+          const ok = await lookupAndSelectRouteDirect('1A', 'O', '1', false);
+          if (!ok && !routesOk && !stopsOk) {
+            setApiStatus('error', t('apiOffline'));
+            dom.networkErrorBanner.classList.remove('hidden');
+            dom.routeStopsList.innerHTML = `<div class="p-8 text-center text-slate-500 dark:text-slate-400 text-xs">
+              <p class="font-bold text-slate-700 dark:text-slate-200 mb-1">未能取得九巴實時開放數據</p>
+              <p>請確認網絡連線後點擊「重新連線」，或直接輸入路線編號按「查詢」。</p>
+            </div>`;
+          } else if (ok && (!routesOk || !stopsOk)) {
+            setApiStatus('direct', t('apiDirectMode'));
+            dom.directModeBanner.classList.remove('hidden');
+          }
+        }
+      }
+
+      // Direct route lookup works even when bulk /route/ or /stop is blocked with HTTP 403 by Azure Front Door!
+      async function lookupAndSelectRouteDirect(routeNum, preferredBound = 'O', preferredService = '1', trackEvent = true) {
+        const cleanNum = String(routeNum || '').trim().toUpperCase();
+        if (!cleanNum) return false;
+
+        // If already in routesByNumber, use it directly
+        if (state.routesByNumber.has(cleanNum)) {
+          const variants = state.routesByNumber.get(cleanNum);
+          const match = variants.find(v => v.bound === preferredBound && String(v.service_type) === String(preferredService)) || variants[0];
+          await selectRoute(match.route, match.bound, match.service_type, trackEvent);
+          return true;
+        }
+
+        // Otherwise query /route/{route}/outbound/1 and /route/{route}/inbound/1 directly!
         try {
-          const [routeRes, stopRes] = await Promise.all([
-            fetchJson(`${API_BASE}/route/`),
-            fetchJson(`${API_BASE}/stop`)
+          const [outRes, inRes] = await Promise.allSettled([
+            fetchJsonWithRetry(`${API_BASE}/route/${encodeURIComponent(cleanNum)}/outbound/${encodeURIComponent(preferredService)}`, 1),
+            fetchJsonWithRetry(`${API_BASE}/route/${encodeURIComponent(cleanNum)}/inbound/${encodeURIComponent(preferredService)}`, 1)
           ]);
 
-          state.routes = Array.isArray(routeRes.data) ? routeRes.data : [];
-          state.stops = Array.isArray(stopRes.data) ? stopRes.data : [];
-
-          state.routesByNumber.clear();
-          state.routes.forEach(r => {
-            const key = r.route.toUpperCase();
-            if (!state.routesByNumber.has(key)) state.routesByNumber.set(key, []);
-            state.routesByNumber.get(key).push(r);
-          });
-
-          state.stopMap.clear();
-          state.stops.forEach(s => {
-            state.stopMap.set(s.stop, {
-              stop: s.stop,
-              name_tc: s.name_tc || '',
-              name_en: s.name_en || '',
-              name_sc: s.name_sc || '',
-              lat: parseFloat(s.lat),
-              long: parseFloat(s.long)
-            });
-          });
-
-          state.apiOnline = true;
-          setApiStatus('online', `${t('apiConnected')} (${state.routes.length} 條路線方向 · ${state.stops.length} 個站)`);
-          renderQuickRouteChips();
-          renderFavoritesBar();
-
-          // Check URL hash for deep-linked route or stop; otherwise open first available popular route
-          if (!restoreFromHash()) {
-            const defaultRouteNum = POPULAR_CANDIDATES.find(num => state.routesByNumber.has(num)) ||
-              (state.routes[0] ? state.routes[0].route : null);
-            if (defaultRouteNum) {
-              const firstVariant = state.routesByNumber.get(defaultRouteNum)[0];
-              await selectRoute(firstVariant.route, firstVariant.bound, firstVariant.service_type, false);
-            }
+          const found = [];
+          if (outRes.status === 'fulfilled' && outRes.value && outRes.value.data && outRes.value.data.route) {
+            found.push(outRes.value.data);
           }
-        } catch (err) {
-          state.apiOnline = false;
-          setApiStatus('error', t('apiOffline'));
-          dom.networkErrorBanner.classList.remove('hidden');
-          dom.routeStopsList.innerHTML = `<div class="p-8 text-center text-slate-500 text-xs">
-            <p class="font-bold text-slate-700 mb-1">未能取得九巴實時開放數據</p>
-            <p>請確認網絡可連線至 <code>data.etabus.gov.hk</code> 後點擊「重新連線」。</p>
-          </div>`;
+          if (inRes.status === 'fulfilled' && inRes.value && inRes.value.data && inRes.value.data.route) {
+            found.push(inRes.value.data);
+          }
+
+          if (!found.length) return false;
+
+          state.routesByNumber.set(cleanNum, found);
+          const match = found.find(v => v.bound === preferredBound) || found[0];
+          await selectRoute(match.route, match.bound, match.service_type, trackEvent);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Fetch missing stop details lazily via /stop/{stop_id} in small batches when bulk /stop wasn't loaded
+      async function hydrateMissingStops(stopIds) {
+        const missing = stopIds.filter(id => !state.stopMap.has(id));
+        if (!missing.length) return;
+        const batchSize = 6;
+        for (let i = 0; i < missing.length; i += batchSize) {
+          const batch = missing.slice(i, i + batchSize);
+          const results = await Promise.allSettled(
+            batch.map(id => fetchJsonWithRetry(`${API_BASE}/stop/${encodeURIComponent(id)}`, 1))
+          );
+          results.forEach(r => {
+            if (r.status === 'fulfilled' && r.value && r.value.data && r.value.data.stop) {
+              const s = r.value.data;
+              state.stopMap.set(s.stop, {
+                stop: s.stop,
+                name_tc: s.name_tc || '',
+                name_en: s.name_en || '',
+                name_sc: s.name_sc || '',
+                lat: parseFloat(s.lat),
+                long: parseFloat(s.long)
+              });
+            }
+          });
         }
       }
 
       async function selectRoute(routeNum, bound, serviceType, trackEvent = true) {
         const variants = state.routesByNumber.get(routeNum.toUpperCase()) || [];
         const matched = variants.find(v => v.bound === bound && String(v.service_type) === String(serviceType)) || variants[0];
-        if (!matched) return;
+        if (!matched) {
+          const ok = await lookupAndSelectRouteDirect(routeNum, bound, serviceType, trackEvent);
+          if (!ok) showToast(`找不到路線 ${routeNum.toUpperCase()}`, 'error');
+          return;
+        }
 
         state.activeView = 'route';
         state.selectedRoute = matched;
@@ -1562,9 +1470,10 @@
         dom.stopDetailPanel.classList.add('hidden');
         dom.routeDetailPanel.classList.remove('hidden');
         dom.searchResultsPanel.classList.add('hidden');
+        dom.networkErrorBanner.classList.add('hidden');
 
         renderRouteHeader();
-        dom.routeStopsList.innerHTML = `<div class="p-8 text-center text-slate-400 text-xs">正在載入 ${escapeHtml(matched.route)} 站點及實時到站時間...</div>`;
+        dom.routeStopsList.innerHTML = `<div class="p-8 text-center text-slate-400 dark:text-slate-500 text-xs">正在載入 ${escapeHtml(matched.route)} 站點及實時到站時間...</div>`;
 
         if (trackEvent) {
           KMBTracking.track('select_route', {
@@ -1581,11 +1490,14 @@
         try {
           const dirStr = boundToApiDir(matched.bound);
           const [routeStopsRes, routeEtaRes] = await Promise.all([
-            fetchJson(`${API_BASE}/route-stop/${encodeURIComponent(matched.route)}/${dirStr}/${encodeURIComponent(matched.service_type)}`),
-            fetchJson(`${API_BASE}/route-eta/${encodeURIComponent(matched.route)}/${encodeURIComponent(matched.service_type)}`)
+            fetchJsonWithRetry(`${API_BASE}/route-stop/${encodeURIComponent(matched.route)}/${dirStr}/${encodeURIComponent(matched.service_type)}`, 2),
+            fetchJsonWithRetry(`${API_BASE}/route-eta/${encodeURIComponent(matched.route)}/${encodeURIComponent(matched.service_type)}`, 2)
           ]);
 
           const rawStops = Array.isArray(routeStopsRes.data) ? routeStopsRes.data : [];
+          // Hydrate stop metadata individually if bulk /stop list was blocked
+          await hydrateMissingStops(rawStops.map(rs => rs.stop));
+
           state.selectedRouteStops = rawStops
             .map(rs => {
               const info = state.stopMap.get(rs.stop) || { stop: rs.stop, name_tc: rs.stop, name_en: '', lat: NaN, long: NaN };
@@ -1605,7 +1517,7 @@
           renderRouteOnMap();
           restartAutoRefreshTimer();
         } catch (err) {
-          dom.routeStopsList.innerHTML = `<div class="p-6 text-center text-red-600 text-xs">
+          dom.routeStopsList.innerHTML = `<div class="p-6 text-center text-red-600 dark:text-red-400 text-xs">
             載入路線 ${escapeHtml(matched.route)} 失敗，請點擊上方「更新」重試。
           </div>`;
         }
@@ -1633,7 +1545,7 @@
         if (state.activeView === 'route' && state.selectedRoute) {
           dom.refreshIcon.classList.add('animate-spin');
           try {
-            const res = await fetchJson(`${API_BASE}/route-eta/${encodeURIComponent(state.selectedRoute.route)}/${encodeURIComponent(state.selectedRoute.service_type)}`);
+            const res = await fetchJsonWithRetry(`${API_BASE}/route-eta/${encodeURIComponent(state.selectedRoute.route)}/${encodeURIComponent(state.selectedRoute.service_type)}`, 1);
             ingestRouteEtaData(res.data || [], res.generated_timestamp);
             renderRouteStopsList();
             KMBTracking.track('eta_refresh', {
@@ -1653,8 +1565,15 @@
       }
 
       async function selectStopById(stopId, trackEvent = true) {
-        const stopObj = state.stopMap.get(stopId);
-        if (!stopObj) return;
+        let stopObj = state.stopMap.get(stopId);
+        if (!stopObj) {
+          await hydrateMissingStops([stopId]);
+          stopObj = state.stopMap.get(stopId);
+        }
+        if (!stopObj) {
+          showToast('找不到該巴士站資料', 'error');
+          return;
+        }
 
         state.activeView = 'stop';
         state.selectedStop = stopObj;
@@ -1664,10 +1583,11 @@
 
         dom.stopDetailNameTc.textContent = stopObj.name_tc;
         dom.stopDetailNameEn.textContent = stopObj.name_en;
-        dom.stopDetailCoords.textContent = `WGS84: ${stopObj.lat.toFixed(5)}, ${stopObj.long.toFixed(5)} · Stop ID: ${stopObj.stop}`;
+        dom.stopDetailCoords.textContent = `WGS84: ${stopObj.lat.toFixed(5)}, ${stopObj.long.toFixed(5)}`;
         dom.mapPanelTitle.textContent = state.lang === 'en' ? stopObj.name_en : stopObj.name_tc;
         dom.mapDirectionBadge.classList.add('hidden');
         dom.btnMapReverse.classList.add('hidden');
+        renderStopFavButton();
 
         if (trackEvent) {
           KMBTracking.track('select_stop', {
@@ -1684,21 +1604,17 @@
       }
 
       async function loadStopEtas(stopObj, trigger) {
-        dom.stopEtaList.innerHTML = `<div class="p-8 text-center text-slate-400 text-xs">正在查詢此站所有途經路線即時到站時間...</div>`;
+        dom.stopEtaList.innerHTML = `<div class="p-8 text-center text-slate-400 dark:text-slate-500 text-xs">正在查詢此站所有途經路線即時到站時間...</div>`;
         try {
-          const res = await fetchJson(`${API_BASE}/stop-eta/${encodeURIComponent(stopObj.stop)}`);
+          const res = await fetchJsonWithRetry(`${API_BASE}/stop-eta/${encodeURIComponent(stopObj.stop)}`, 2);
           const rows = Array.isArray(res.data) ? res.data : [];
           state.selectedStopEtas = rows;
           renderStopEtaList(rows);
           if (trigger !== 'initial') {
-            KMBTracking.track('eta_refresh', {
-              trigger,
-              stop_id: stopObj.stop,
-              eta_count: rows.length
-            });
+            KMBTracking.track('eta_refresh', { trigger, stop_id: stopObj.stop, eta_count: rows.length });
           }
         } catch (err) {
-          dom.stopEtaList.innerHTML = `<div class="p-6 text-center text-red-600 text-xs">無法載入巴士站實時到站時間，請重試。</div>`;
+          dom.stopEtaList.innerHTML = `<div class="p-6 text-center text-red-600 dark:text-red-400 text-xs">無法載入巴士站實時到站時間，請重試。</div>`;
         }
       }
 
@@ -1708,9 +1624,7 @@
           state.refreshTimerId = null;
         }
         if (state.autoRefresh) {
-          state.refreshTimerId = setInterval(() => {
-            refreshActiveEta('auto');
-          }, 30000);
+          state.refreshTimerId = setInterval(() => refreshActiveEta('auto'), 30000);
         }
       }
 
@@ -1726,33 +1640,34 @@
         dom.routeBadge.className = `min-w-[64px] h-12 px-3 rounded-xl ${badgeBg} text-white font-extrabold text-xl flex items-center justify-center shadow-xs shrink-0`;
         dom.routeBadge.textContent = r.route;
 
-        dom.routeDirectionPill.className = `px-2 py-0.5 rounded-md text-[11px] font-bold ${isInbound ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-800'}`;
+        dom.routeDirectionPill.className = `px-2 py-0.5 rounded-md text-[11px] font-bold ${
+          isInbound ? 'bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300' : 'bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300'
+        }`;
         dom.routeDirectionPill.textContent = isInbound ? t('inbound') : t('outbound');
 
         dom.routeServicePill.textContent = String(r.service_type) === '1'
           ? `${t('regularService')} (#1)`
           : `${t('specialService')} (#${r.service_type})`;
 
-        dom.routeDestTitle.textContent = state.lang === 'en'
-          ? `${t('toPrefix')}${r.dest_en}`
-          : `${t('toPrefix')}${r.dest_tc}`;
+        dom.routeDestTitle.textContent = state.lang === 'en' ? `${t('toPrefix')}${r.dest_en}` : `${t('toPrefix')}${r.dest_tc}`;
         dom.routeOrigSubtitle.textContent = state.lang === 'en'
           ? `${t('fromPrefix')}${r.orig_en}`
           : `${t('fromPrefix')}${r.orig_tc} · ${r.orig_en} → ${r.dest_en}`;
 
-        // Map panel header sync
         dom.mapPanelTitle.textContent = `${r.route} ${state.lang === 'en' ? r.dest_en : r.dest_tc}`;
         dom.mapDirectionBadge.classList.remove('hidden');
-        dom.mapDirectionBadge.className = `px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${isInbound ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-800'}`;
+        dom.mapDirectionBadge.className = `px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${
+          isInbound ? 'bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300' : 'bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300'
+        }`;
         dom.mapDirectionBadge.textContent = isInbound ? t('inbound') : t('outbound');
 
-        // Favorite icon state
-        const isFav = state.favorites.some(f => f.route === r.route && f.bound === r.bound && String(f.service_type) === String(r.service_type));
+        const isFav = state.favRoutes.some(f => f.route === r.route && f.bound === r.bound && String(f.service_type) === String(r.service_type));
         dom.btnFavoriteRoute.className = `p-2 rounded-xl border transition-colors cursor-pointer ${
-          isFav ? 'border-amber-300 bg-amber-50 text-amber-500' : 'border-slate-200 text-slate-400 hover:text-amber-500'
+          isFav
+            ? 'border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 text-amber-500'
+            : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500'
         }`;
 
-        // Render Direction Switcher (O vs I for this route)
         const variants = state.routesByNumber.get(r.route.toUpperCase()) || [];
         const outboundVariant = variants.find(v => v.bound === 'O' && String(v.service_type) === String(r.service_type)) || variants.find(v => v.bound === 'O');
         const inboundVariant = variants.find(v => v.bound === 'I' && String(v.service_type) === String(r.service_type)) || variants.find(v => v.bound === 'I');
@@ -1762,38 +1677,35 @@
           const active = r.bound === 'O';
           dirButtons.push(`<button type="button" data-switch-dir="O" data-service="${escapeHtml(outboundVariant.service_type)}"
             class="dir-switch-btn text-left px-3 py-2.5 rounded-xl border transition-all cursor-pointer ${
-              active ? 'border-[#D61F26] bg-red-50/70 ring-1 ring-[#D61F26]' : 'border-slate-200 bg-white hover:bg-slate-50'
+              active
+                ? 'border-[#D61F26] bg-red-50/70 dark:bg-red-950/40 ring-1 ring-[#D61F26]'
+                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700'
             }">
             <div class="flex items-center justify-between gap-1">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider ${active ? 'text-[#D61F26]' : 'text-slate-500'}">${escapeHtml(t('outbound'))}</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider ${active ? 'text-[#D61F26] dark:text-red-400' : 'text-slate-500 dark:text-slate-400'}">${escapeHtml(t('outbound'))}</span>
               ${active ? '<span class="w-2 h-2 rounded-full bg-[#D61F26]"></span>' : ''}
             </div>
-            <div class="text-xs font-bold text-slate-900 truncate mt-0.5">${escapeHtml(t('toPrefix'))}${escapeHtml(state.lang === 'en' ? outboundVariant.dest_en : outboundVariant.dest_tc)}</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-white truncate mt-0.5">${escapeHtml(t('toPrefix'))}${escapeHtml(state.lang === 'en' ? outboundVariant.dest_en : outboundVariant.dest_tc)}</div>
           </button>`);
         }
         if (inboundVariant) {
           const active = r.bound === 'I';
           dirButtons.push(`<button type="button" data-switch-dir="I" data-service="${escapeHtml(inboundVariant.service_type)}"
             class="dir-switch-btn text-left px-3 py-2.5 rounded-xl border transition-all cursor-pointer ${
-              active ? 'border-[#1D4ED8] bg-blue-50/70 ring-1 ring-[#1D4ED8]' : 'border-slate-200 bg-white hover:bg-slate-50'
+              active
+                ? 'border-[#1D4ED8] bg-blue-50/70 dark:bg-blue-950/40 ring-1 ring-[#1D4ED8]'
+                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700'
             }">
             <div class="flex items-center justify-between gap-1">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider ${active ? 'text-[#1D4ED8]' : 'text-slate-500'}">${escapeHtml(t('inbound'))}</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider ${active ? 'text-[#1D4ED8] dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}">${escapeHtml(t('inbound'))}</span>
               ${active ? '<span class="w-2 h-2 rounded-full bg-[#1D4ED8]"></span>' : ''}
             </div>
-            <div class="text-xs font-bold text-slate-900 truncate mt-0.5">${escapeHtml(t('toPrefix'))}${escapeHtml(state.lang === 'en' ? inboundVariant.dest_en : inboundVariant.dest_tc)}</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-white truncate mt-0.5">${escapeHtml(t('toPrefix'))}${escapeHtml(state.lang === 'en' ? inboundVariant.dest_en : inboundVariant.dest_tc)}</div>
           </button>`);
         }
         dom.directionTabsContainer.innerHTML = dirButtons.join('');
+        dom.btnMapReverse.classList.toggle('hidden', !(outboundVariant && inboundVariant));
 
-        // Reverse button on map toolbar
-        if (outboundVariant && inboundVariant) {
-          dom.btnMapReverse.classList.remove('hidden');
-        } else {
-          dom.btnMapReverse.classList.add('hidden');
-        }
-
-        // Service type pills for current direction
         const sameDirVariants = variants.filter(v => v.bound === r.bound);
         if (sameDirVariants.length > 1) {
           dom.serviceTypeContainer.classList.remove('hidden');
@@ -1801,7 +1713,9 @@
             const active = String(v.service_type) === String(r.service_type);
             return `<button type="button" data-switch-service="${escapeHtml(v.service_type)}"
               class="service-switch-btn px-2.5 py-1 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
-                active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                active
+                  ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
+                  : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
               }">
               ${String(v.service_type) === '1' ? escapeHtml(t('regularService')) : escapeHtml(t('specialService'))} #${escapeHtml(v.service_type)}
             </button>`;
@@ -1811,9 +1725,19 @@
         }
       }
 
+      function renderStopFavButton() {
+        if (!state.selectedStop) return;
+        const isFav = state.favStops.some(s => s.stop === state.selectedStop.stop);
+        dom.btnFavoriteStop.className = `p-2 rounded-xl border transition-colors cursor-pointer ${
+          isFav
+            ? 'border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 text-amber-500'
+            : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500'
+        }`;
+      }
+
       function renderRouteStopsList() {
         if (!state.selectedRoute || !state.selectedRouteStops.length) {
-          dom.routeStopsList.innerHTML = `<div class="p-8 text-center text-slate-400 text-xs">暫無此方向之巴士站資料</div>`;
+          dom.routeStopsList.innerHTML = `<div class="p-8 text-center text-slate-400 dark:text-slate-500 text-xs">暫無此方向之巴士站資料</div>`;
           return;
         }
 
@@ -1826,45 +1750,54 @@
           const isSelected = state.activeStopSeq === s.seq;
           const isStart = idx === 0;
           const isEnd = idx === state.selectedRouteStops.length - 1;
-          const dotColor = isStart ? 'bg-emerald-500' : isEnd ? 'bg-slate-900' : seqColor;
+          const dotColor = isStart ? 'bg-emerald-500' : isEnd ? 'bg-slate-900 dark:bg-slate-600' : seqColor;
+          const isStopFav = state.favStops.some(fs => fs.stop === s.stop);
 
           const etaBadgesHtml = etas.length
             ? etas.slice(0, 3).map((e, eIdx) => {
                 const parsed = formatEtaMinutes(e.eta);
                 const rmk = state.lang === 'en' ? (e.rmk_en || '') : (e.rmk_tc || '');
                 if (!parsed) {
-                  return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-500">${escapeHtml(rmk || t('noEta'))}</span>`;
+                  return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${escapeHtml(rmk || t('noEta'))}</span>`;
                 }
                 const label = parsed.mins <= 0 ? t('arriving') : `${parsed.mins} ${t('mins')}`;
                 const badgeCls = eIdx === 0
-                  ? (isInbound ? 'bg-blue-50 text-blue-800 border-blue-200 font-bold' : 'bg-red-50 text-red-800 border-red-200 font-bold')
-                  : 'bg-slate-50 text-slate-700 border-slate-200 font-medium';
+                  ? (isInbound
+                      ? 'bg-blue-50 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-800 font-bold'
+                      : 'bg-red-50 dark:bg-red-950/70 text-red-800 dark:text-red-300 border-red-200 dark:border-red-800 font-bold')
+                  : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 font-medium';
                 return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] border ${badgeCls}">
                   <span>${escapeHtml(label)}</span>
                   <span class="text-[10px] opacity-70">${escapeHtml(parsed.clock)}</span>
                   ${rmk ? `<span class="text-[10px] opacity-75">· ${escapeHtml(rmk)}</span>` : ''}
                 </span>`;
               }).join('')
-            : `<span class="text-[11px] text-slate-400">${escapeHtml(t('noEta'))}</span>`;
+            : `<span class="text-[11px] text-slate-400 dark:text-slate-500">${escapeHtml(t('noEta'))}</span>`;
 
-          return `<div data-stop-seq="${s.seq}" class="route-stop-row px-4 py-3 hover:bg-slate-50 transition-colors cursor-pointer ${isSelected ? 'bg-amber-50/70 ring-1 ring-inset ring-amber-300' : ''}">
+          return `<div data-stop-seq="${s.seq}" class="route-stop-row px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer ${isSelected ? 'bg-amber-50/70 dark:bg-amber-950/30 ring-1 ring-inset ring-amber-300 dark:ring-amber-700' : ''}">
             <div class="flex items-start gap-3">
               <div class="w-6 h-6 rounded-full ${dotColor} text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                 ${escapeHtml(s.seq)}
               </div>
               <div class="min-w-0 flex-1">
-                <div class="flex items-baseline justify-between gap-2">
-                  <p class="text-sm font-bold text-slate-900 truncate">${escapeHtml(state.lang === 'en' ? s.name_en : s.name_tc)}</p>
-                  <button type="button" data-stop-detail-id="${escapeHtml(s.stop)}" class="stop-jump-btn text-[11px] font-semibold text-indigo-600 hover:underline shrink-0 cursor-pointer">
-                    同站路線
-                  </button>
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(state.lang === 'en' ? s.name_en : s.name_tc)}</p>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" data-quick-fav-stop="${escapeHtml(s.stop)}" class="quick-fav-stop-btn p-1 rounded hover:bg-amber-50 dark:hover:bg-amber-950/50 ${isStopFav ? 'text-amber-500' : 'text-slate-300 dark:text-slate-600 hover:text-amber-500'} cursor-pointer" title="收藏巴士站">
+                      <i data-lucide="star" class="w-3.5 h-3.5 ${isStopFav ? 'fill-amber-400' : ''}"></i>
+                    </button>
+                    <button type="button" data-stop-detail-id="${escapeHtml(s.stop)}" class="stop-jump-btn text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
+                      同站路線
+                    </button>
+                  </div>
                 </div>
-                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(state.lang === 'en' ? s.name_tc : s.name_en)}</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(state.lang === 'en' ? s.name_tc : s.name_en)}</p>
                 <div class="mt-2 flex flex-wrap items-center gap-1.5">${etaBadgesHtml}</div>
               </div>
             </div>
           </div>`;
         }).join('');
+        if (window.lucide) window.lucide.createIcons();
       }
 
       function selectStopOnRoute(seq, panMap = true) {
@@ -1880,7 +1813,6 @@
           const marker = state.markerBySeq.get(stopObj.seq);
           if (marker) marker.openPopup();
         } else {
-          // Scroll stop into view in left list
           const row = dom.routeStopsList.querySelector(`[data-stop-seq="${state.activeStopSeq}"]`);
           if (row) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
@@ -1888,11 +1820,10 @@
 
       function renderStopEtaList(rows) {
         if (!rows.length) {
-          dom.stopEtaList.innerHTML = `<div class="p-8 text-center text-slate-400 text-xs">${escapeHtml(t('noEta'))}</div>`;
+          dom.stopEtaList.innerHTML = `<div class="p-8 text-center text-slate-400 dark:text-slate-500 text-xs">${escapeHtml(t('noEta'))}</div>`;
           return;
         }
 
-        // Group by route + dir + service_type
         const grouped = new Map();
         rows.forEach(item => {
           const key = `${item.route}_${item.dir}_${item.service_type}`;
@@ -1919,22 +1850,24 @@
             const parsed = formatEtaMinutes(e.eta);
             const rmk = state.lang === 'en' ? (e.rmk_en || '') : (e.rmk_tc || '');
             if (!parsed) {
-              return `<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-500">${escapeHtml(rmk || t('noEta'))}</span>`;
+              return `<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${escapeHtml(rmk || t('noEta'))}</span>`;
             }
             const label = parsed.mins <= 0 ? t('arriving') : `${parsed.mins} ${t('mins')}`;
-            return `<span class="px-2 py-0.5 rounded-md text-[11px] border ${idx === 0 ? 'bg-red-50 text-red-800 border-red-200 font-bold' : 'bg-slate-50 text-slate-700 border-slate-200'}">
-              ${escapeHtml(label)} <span class="opacity-70">${escapeHtml(parsed.clock)}</span>
-            </span>`;
+            return `<span class="px-2 py-0.5 rounded-md text-[11px] border ${
+              idx === 0
+                ? 'bg-red-50 dark:bg-red-950/70 text-red-800 dark:text-red-300 border-red-200 dark:border-red-800 font-bold'
+                : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+            }">${escapeHtml(label)} <span class="opacity-70">${escapeHtml(parsed.clock)}</span></span>`;
           }).join('');
 
           return `<button type="button" data-open-route="${escapeHtml(g.route)}" data-open-bound="${escapeHtml(g.dir)}" data-open-service="${escapeHtml(g.service_type)}"
-            class="stop-eta-route-btn w-full text-left px-4 py-3.5 hover:bg-slate-50 transition-colors flex items-center gap-3 cursor-pointer">
+            class="stop-eta-route-btn w-full text-left px-4 py-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors flex items-center gap-3 cursor-pointer">
             <div class="min-w-[54px] h-10 px-2 rounded-xl ${badgeBg} text-white font-extrabold text-sm flex items-center justify-center shrink-0">
               ${escapeHtml(g.route)}
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
-                <p class="text-sm font-bold text-slate-900 truncate">${escapeHtml(t('toPrefix'))}${escapeHtml(state.lang === 'en' ? g.dest_en : g.dest_tc)}</p>
+                <p class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(t('toPrefix'))}${escapeHtml(state.lang === 'en' ? g.dest_en : g.dest_tc)}</p>
                 <span class="text-[10px] font-semibold text-slate-400 shrink-0">${isInbound ? 'I' : 'O'} · #${escapeHtml(g.service_type)}</span>
               </div>
               <div class="mt-1.5 flex flex-wrap gap-1.5">${etasHtml}</div>
@@ -1944,7 +1877,7 @@
       }
 
       // =========================================================================
-      // 11. SEARCH ENGINE (Route Number + Bilingual Chinese/English Stop Name)
+      // 11. SEARCH ENGINE (Route Number + Bilingual Stop Name + Direct Submit)
       // =========================================================================
       let searchDebounceTimer = null;
 
@@ -1971,7 +1904,6 @@
             (r.orig_en && r.orig_en.toLowerCase().includes(qLower)) ||
             (r.dest_en && r.dest_en.toLowerCase().includes(qLower))
           );
-          // Prioritize exact & prefix route matches
           matchedRoutes.sort((a, b) => {
             const aExact = a.route.toUpperCase() === qUpper ? 0 : a.route.toUpperCase().startsWith(qUpper) ? 1 : 2;
             const bExact = b.route.toUpperCase() === qUpper ? 0 : b.route.toUpperCase().startsWith(qUpper) ? 1 : 2;
@@ -1994,39 +1926,51 @@
         dom.searchResultsCount.textContent = `${total} 項結果`;
 
         const htmlParts = [];
+        // Offer direct route lookup option when input looks like a route number
+        if (/^[A-Z0-9]{1,5}$/i.test(trimmed) && !matchedRoutes.some(r => r.route.toUpperCase() === qUpper)) {
+          htmlParts.push(`<button type="button" data-direct-route="${escapeHtml(qUpper)}"
+            class="direct-route-res-btn w-full text-left px-4 py-3 bg-red-50/60 dark:bg-red-950/30 hover:bg-red-100/60 dark:hover:bg-red-950/50 flex items-center gap-3 transition-colors cursor-pointer">
+            <span class="min-w-[50px] h-8 px-2 rounded-lg bg-[#D61F26] text-white font-extrabold text-xs flex items-center justify-center shrink-0">${escapeHtml(qUpper)}</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">直接查詢九巴路線 ${escapeHtml(qUpper)}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">即時向九巴伺服器查詢此路線往返方向與到站時間</p>
+            </div>
+          </button>`);
+        }
+
         if (matchedRoutes.length) {
-          htmlParts.push(`<div class="px-4 py-1.5 bg-slate-100/80 text-[11px] font-bold text-slate-500">巴士路線 (${matchedRoutes.length})</div>`);
+          htmlParts.push(`<div class="px-4 py-1.5 bg-slate-100/80 dark:bg-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400">巴士路線 (${matchedRoutes.length})</div>`);
           matchedRoutes.forEach(r => {
             const isInbound = r.bound === 'I';
             htmlParts.push(`<button type="button" data-res-route="${escapeHtml(r.route)}" data-res-bound="${escapeHtml(r.bound)}" data-res-service="${escapeHtml(r.service_type)}"
-              class="search-res-route-btn w-full text-left px-4 py-2.5 hover:bg-red-50/40 flex items-center gap-3 transition-colors cursor-pointer">
+              class="search-res-route-btn w-full text-left px-4 py-2.5 hover:bg-red-50/40 dark:hover:bg-slate-800/80 flex items-center gap-3 transition-colors cursor-pointer">
               <span class="min-w-[50px] h-8 px-2 rounded-lg ${isInbound ? 'bg-[#1D4ED8]' : 'bg-[#D61F26]'} text-white font-extrabold text-xs flex items-center justify-center shrink-0">${escapeHtml(r.route)}</span>
               <div class="min-w-0 flex-1">
-                <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(r.orig_tc)} → ${escapeHtml(r.dest_tc)}</p>
-                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(r.orig_en)} → ${escapeHtml(r.dest_en)} · ${isInbound ? '返程 I' : '往程 O'} (#${escapeHtml(r.service_type)})</p>
+                <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(r.orig_tc)} → ${escapeHtml(r.dest_tc)}</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(r.orig_en)} → ${escapeHtml(r.dest_en)} · ${isInbound ? '返程 I' : '往程 O'} (#${escapeHtml(r.service_type)})</p>
               </div>
             </button>`);
           });
         }
 
         if (matchedStops.length) {
-          htmlParts.push(`<div class="px-4 py-1.5 bg-slate-100/80 text-[11px] font-bold text-slate-500">中英文巴士站 (${matchedStops.length})</div>`);
+          htmlParts.push(`<div class="px-4 py-1.5 bg-slate-100/80 dark:bg-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400">中英文巴士站 (${matchedStops.length})</div>`);
           matchedStops.forEach(s => {
             htmlParts.push(`<button type="button" data-res-stop="${escapeHtml(s.stop)}"
-              class="search-res-stop-btn w-full text-left px-4 py-2.5 hover:bg-indigo-50/50 flex items-center gap-3 transition-colors cursor-pointer">
-              <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+              class="search-res-stop-btn w-full text-left px-4 py-2.5 hover:bg-indigo-50/50 dark:hover:bg-slate-800/80 flex items-center gap-3 transition-colors cursor-pointer">
+              <span class="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
                 <i data-lucide="map-pin" class="w-4 h-4"></i>
               </span>
               <div class="min-w-0 flex-1">
-                <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(s.name_tc)}</p>
-                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(s.name_en)}</p>
+                <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(s.name_tc)}</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(s.name_en)}</p>
               </div>
             </button>`);
           });
         }
 
-        if (!total) {
-          htmlParts.push(`<div class="p-6 text-center text-xs text-slate-400">找不到符合「${escapeHtml(trimmed)}」的九巴路線或巴士站。</div>`);
+        if (!htmlParts.length) {
+          htmlParts.push(`<div class="p-6 text-center text-xs text-slate-400 dark:text-slate-500">找不到符合「${escapeHtml(trimmed)}」的路線或巴士站。</div>`);
         }
 
         dom.searchResultsList.innerHTML = htmlParts.join('');
@@ -2034,106 +1978,161 @@
 
         clearTimeout(searchDebounceTimer);
         searchDebounceTimer = setTimeout(() => {
-          KMBTracking.track('search', {
-            search_term: trimmed,
-            search_type: state.searchMode,
-            results_count: total
-          });
+          KMBTracking.track('search', { search_term: trimmed, search_type: state.searchMode, results_count: total });
         }, 450);
       }
 
+      // =========================================================================
+      // 12. MY FAVOURITES (ROUTES & BUS STOPS IN LOCAL BROWSER)
+      // =========================================================================
       function renderQuickRouteChips() {
-        const available = POPULAR_CANDIDATES.filter(num => state.routesByNumber.has(num));
-        dom.quickRouteChips.innerHTML = available.map(num => {
-          return `<button type="button" data-quick-route="${escapeHtml(num)}" class="quick-route-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#D61F26] hover:text-white text-slate-800 font-bold text-xs transition-colors cursor-pointer">${escapeHtml(num)}</button>`;
+        dom.quickRouteChips.innerHTML = POPULAR_CANDIDATES.map(num => {
+          return `<button type="button" data-quick-route="${escapeHtml(num)}" class="quick-route-btn px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#D61F26] hover:text-white text-slate-800 dark:text-slate-200 font-bold text-xs transition-colors cursor-pointer">${escapeHtml(num)}</button>`;
         }).join('');
       }
 
+      function updateFavCounts() {
+        const total = state.favRoutes.length + state.favStops.length;
+        dom.favCountBadge.textContent = String(total);
+        dom.favRoutesCount.textContent = String(state.favRoutes.length);
+        dom.favStopsCount.textContent = String(state.favStops.length);
+      }
+
       function renderFavoritesBar() {
-        if (!state.favorites.length) {
+        updateFavCounts();
+        if (!state.favRoutes.length && !state.favStops.length) {
           dom.favoritesBar.classList.add('hidden');
           dom.favoritesBar.classList.remove('flex');
           return;
         }
         dom.favoritesBar.classList.remove('hidden');
         dom.favoritesBar.classList.add('flex');
-        dom.favoriteChips.innerHTML = state.favorites.map(f => {
-          return `<button type="button" data-fav-route="${escapeHtml(f.route)}" data-fav-bound="${escapeHtml(f.bound)}" data-fav-service="${escapeHtml(f.service_type)}"
-            class="fav-route-btn px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-semibold text-xs transition-colors cursor-pointer">
+
+        const chips = [];
+        state.favRoutes.slice(0, 5).forEach(f => {
+          chips.push(`<button type="button" data-fav-route="${escapeHtml(f.route)}" data-fav-bound="${escapeHtml(f.bound)}" data-fav-service="${escapeHtml(f.service_type)}"
+            class="fav-route-btn px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-semibold text-xs transition-colors cursor-pointer">
             ${escapeHtml(f.route)} → ${escapeHtml(state.lang === 'en' ? f.dest_en : f.dest_tc)}
-          </button>`;
-        }).join('');
+          </button>`);
+        });
+        state.favStops.slice(0, 3).forEach(s => {
+          chips.push(`<button type="button" data-fav-stop="${escapeHtml(s.stop)}"
+            class="fav-stop-btn px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800 text-indigo-900 dark:text-indigo-200 font-semibold text-xs transition-colors cursor-pointer">
+            📍 ${escapeHtml(state.lang === 'en' ? s.name_en : s.name_tc)}
+          </button>`);
+        });
+        dom.favoriteChips.innerHTML = chips.join('');
+      }
+
+      function renderFavouritesDrawer() {
+        updateFavCounts();
+        document.querySelectorAll('.fav-tab-btn').forEach(btn => {
+          const active = btn.dataset.favTab === state.favDrawerTab;
+          btn.className = active
+            ? 'fav-tab-btn flex-1 py-2 rounded-lg text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 cursor-pointer transition-colors'
+            : 'fav-tab-btn flex-1 py-2 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 cursor-pointer transition-colors';
+        });
+
+        if (state.favDrawerTab === 'routes') {
+          if (!state.favRoutes.length) {
+            dom.favDrawerList.innerHTML = `<div class="p-8 text-center text-slate-400 dark:text-slate-500 text-xs">
+              尚未收藏任何巴士路線。<br/>點擊路線頂部的星號（★）即可加入收藏。
+            </div>`;
+            return;
+          }
+          dom.favDrawerList.innerHTML = state.favRoutes.map((f, idx) => {
+            const isInbound = f.bound === 'I';
+            return `<div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/60 flex items-center justify-between gap-2">
+              <button type="button" data-drawer-route="${escapeHtml(f.route)}" data-drawer-bound="${escapeHtml(f.bound)}" data-drawer-service="${escapeHtml(f.service_type)}"
+                class="drawer-open-route flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer">
+                <span class="min-w-[52px] h-9 px-2 rounded-lg ${isInbound ? 'bg-[#1D4ED8]' : 'bg-[#D61F26]'} text-white font-extrabold text-sm flex items-center justify-center shrink-0">${escapeHtml(f.route)}</span>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(t('toPrefix'))}${escapeHtml(state.lang === 'en' ? f.dest_en : f.dest_tc)}</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">${isInbound ? t('inbound') : t('outbound')} · #${escapeHtml(f.service_type)}</p>
+                </div>
+              </button>
+              <button type="button" data-del-fav-route="${idx}" class="del-fav-route-btn p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 cursor-pointer" title="移除">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>`;
+          }).join('');
+        } else {
+          if (!state.favStops.length) {
+            dom.favDrawerList.innerHTML = `<div class="p-8 text-center text-slate-400 dark:text-slate-500 text-xs">
+              尚未收藏任何巴士站。<br/>點擊任何巴士站的星號（★）即可加入收藏。
+            </div>`;
+            return;
+          }
+          dom.favDrawerList.innerHTML = state.favStops.map((s, idx) => {
+            return `<div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/60 flex items-center justify-between gap-2">
+              <button type="button" data-drawer-stop="${escapeHtml(s.stop)}"
+                class="drawer-open-stop flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer">
+                <span class="w-9 h-9 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(s.name_tc)}</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(s.name_en)}</p>
+                </div>
+              </button>
+              <button type="button" data-del-fav-stop="${idx}" class="del-fav-stop-btn p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 cursor-pointer" title="移除">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>`;
+          }).join('');
+        }
+        if (window.lucide) window.lucide.createIcons();
       }
 
       function toggleFavoriteCurrentRoute() {
         const r = state.selectedRoute;
         if (!r) return;
-        const idx = state.favorites.findIndex(f => f.route === r.route && f.bound === r.bound && String(f.service_type) === String(r.service_type));
+        const idx = state.favRoutes.findIndex(f => f.route === r.route && f.bound === r.bound && String(f.service_type) === String(r.service_type));
         let action = 'add';
         if (idx >= 0) {
-          state.favorites.splice(idx, 1);
+          state.favRoutes.splice(idx, 1);
           action = 'remove';
-          showToast(`已取消收藏 ${r.route}`, 'info');
+          showToast(`已取消收藏路線 ${r.route}`, 'info');
         } else {
-          state.favorites.unshift({
-            route: r.route,
-            bound: r.bound,
-            service_type: r.service_type,
-            dest_tc: r.dest_tc,
-            dest_en: r.dest_en
-          });
-          if (state.favorites.length > 10) state.favorites.pop();
-          showToast(`已收藏 ${r.route}（往 ${r.dest_tc}）`, 'success');
+          state.favRoutes.unshift({ route: r.route, bound: r.bound, service_type: r.service_type, dest_tc: r.dest_tc, dest_en: r.dest_en });
+          if (state.favRoutes.length > 20) state.favRoutes.pop();
+          showToast(`已收藏路線 ${r.route}（往 ${r.dest_tc}）`, 'success');
         }
-        safeSetStorage(STORAGE_KEYS.FAVORITES, state.favorites);
+        safeSetStorage(STORAGE_KEYS.FAV_ROUTES, state.favRoutes);
         renderRouteHeader();
         renderFavoritesBar();
-        KMBTracking.track('toggle_favorite', {
-          action,
-          route_number: r.route,
-          bound: r.bound,
-          service_type: r.service_type
-        });
+        renderFavouritesDrawer();
+        KMBTracking.track('toggle_favorite', { item_type: 'route', action, route_number: r.route, bound: r.bound });
       }
 
-      // =========================================================================
-      // 12. MODALS, TRACKING INSPECTOR & I18N SYNC
-      // =========================================================================
-      function renderTrackingBadgeAndLog() {
-        dom.eventCountBadge.textContent = String(KMBTracking.eventLog.length);
-        if (!KMBTracking.eventLog.length) {
-          dom.trackingEventLog.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center text-slate-400">尚無觸發事件</div>`;
-          return;
+      function toggleFavoriteStop(stopObj) {
+        if (!stopObj) return;
+        const idx = state.favStops.findIndex(s => s.stop === stopObj.stop);
+        let action = 'add';
+        if (idx >= 0) {
+          state.favStops.splice(idx, 1);
+          action = 'remove';
+          showToast(`已取消收藏巴士站 ${stopObj.name_tc}`, 'info');
+        } else {
+          state.favStops.unshift({ stop: stopObj.stop, name_tc: stopObj.name_tc, name_en: stopObj.name_en, lat: stopObj.lat, long: stopObj.long });
+          if (state.favStops.length > 20) state.favStops.pop();
+          showToast(`已收藏巴士站：${stopObj.name_tc}`, 'success');
         }
-        dom.trackingEventLog.innerHTML = KMBTracking.eventLog.map(ev => {
-          return `<div class="p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-[11px] overflow-x-auto">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">${escapeHtml(ev.event)}</span>
-              <span class="text-[10px] text-slate-400">${escapeHtml(ev.timestamp_iso.slice(11, 19))}</span>
-            </div>
-            <pre class="text-slate-300 whitespace-pre-wrap break-all">${escapeHtml(JSON.stringify(ev, null, 2))}</pre>
-          </div>`;
-        }).join('');
+        safeSetStorage(STORAGE_KEYS.FAV_STOPS, state.favStops);
+        renderStopFavButton();
+        renderRouteStopsList();
+        renderFavoritesBar();
+        renderFavouritesDrawer();
+        KMBTracking.track('toggle_favorite', { item_type: 'stop', action, stop_id: stopObj.stop });
       }
 
-      function syncTrackingConfigInputs() {
-        dom.cfgGtmId.value = KMBTracking.config.gtmId || '';
-        dom.cfgGa4Id.value = KMBTracking.config.ga4Id || '';
-        dom.cfgMetaId.value = KMBTracking.config.metaPixelId || '';
-        dom.cfgTiktokId.value = KMBTracking.config.tiktokPixelId || '';
-        dom.cfgConsentAnalytics.checked = !!KMBTracking.config.consentAnalytics;
-        dom.cfgConsentAds.checked = !!KMBTracking.config.consentAds;
-      }
-
-      function openSeoModal() {
-        dom.seoPreviewTitle.textContent = document.title;
-        const metaDesc = document.querySelector('meta[name="description"]');
-        dom.seoPreviewDesc.textContent = metaDesc ? metaDesc.getAttribute('content') : '';
-        const canonical = document.getElementById('seo-canonical');
-        dom.seoPreviewUrl.textContent = canonical ? canonical.getAttribute('href') : window.location.href;
-        const jsonLdEl = document.getElementById('dynamic-jsonld');
-        dom.seoPreviewJsonld.textContent = jsonLdEl ? jsonLdEl.textContent : '{}';
-        dom.modalSeo.classList.remove('hidden');
+      // =========================================================================
+      // 13. THEME (DARK MODE) & LANGUAGE
+      // =========================================================================
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        safeSetStorage(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+        KMBTracking.track('theme_change', { theme: isDark ? 'dark' : 'light' });
       }
 
       function applyLanguage() {
@@ -2144,42 +2143,48 @@
           const key = el.getAttribute('data-i18n');
           if (key) el.textContent = t(key);
         });
+        dom.basemapLabel.textContent = state.basemap === 'topo'
+          ? (state.lang === 'en' ? 'Topo Map' : '地形底圖')
+          : (state.lang === 'en' ? 'Street Map' : '街道地圖');
         if (state.selectedRoute) {
           renderRouteHeader();
           renderRouteStopsList();
           renderRouteOnMap();
         }
         renderFavoritesBar();
+        renderFavouritesDrawer();
       }
 
       function restoreFromHash() {
         const hash = window.location.hash || '';
         const routeMatch = hash.match(/^#\/route\/([^/]+)\/([OI])\/([^/]+)$/i);
         if (routeMatch) {
-          const rNum = decodeURIComponent(routeMatch[1]).toUpperCase();
-          const b = routeMatch[2].toUpperCase();
-          const st = decodeURIComponent(routeMatch[3]);
-          if (state.routesByNumber.has(rNum)) {
-            selectRoute(rNum, b, st, false);
-            return true;
-          }
+          lookupAndSelectRouteDirect(decodeURIComponent(routeMatch[1]), routeMatch[2].toUpperCase(), decodeURIComponent(routeMatch[3]), false);
+          return true;
         }
         const stopMatch = hash.match(/^#\/stop\/([^/]+)$/i);
         if (stopMatch) {
-          const sid = decodeURIComponent(stopMatch[1]);
-          if (state.stopMap.has(sid)) {
-            selectStopById(sid, false);
-            return true;
-          }
+          selectStopById(decodeURIComponent(stopMatch[1]), false);
+          return true;
         }
         return false;
       }
 
       // =========================================================================
-      // 13. EVENT LISTENERS (CLEAN DELEGATION, ZERO DEAD CONTROLS)
+      // 14. EVENT LISTENERS
       // =========================================================================
       function bindEvents() {
-        // Search input & clear
+        // Direct form submit (Enter key or "查詢" button)
+        dom.searchForm.addEventListener('submit', async e => {
+          e.preventDefault();
+          const q = dom.searchInput.value.trim();
+          if (!q) return;
+          const ok = await lookupAndSelectRouteDirect(q, 'O', '1', true);
+          if (!ok) {
+            runSearch(q);
+          }
+        });
+
         dom.searchInput.addEventListener('input', e => runSearch(e.target.value));
         dom.btnClearSearch.addEventListener('click', () => {
           dom.searchInput.value = '';
@@ -2195,8 +2200,8 @@
               const active = b === btn;
               b.setAttribute('aria-selected', active ? 'true' : 'false');
               b.className = active
-                ? 'search-mode-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all cursor-pointer'
-                : 'search-mode-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+                ? 'search-mode-btn px-3 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs transition-all cursor-pointer'
+                : 'search-mode-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
             });
             if (dom.searchInput.value.trim()) runSearch(dom.searchInput.value);
           });
@@ -2204,6 +2209,11 @@
 
         // Delegated search result clicks
         dom.searchResultsList.addEventListener('click', e => {
+          const directBtn = e.target.closest('.direct-route-res-btn');
+          if (directBtn) {
+            lookupAndSelectRouteDirect(directBtn.dataset.directRoute, 'O', '1', true);
+            return;
+          }
           const rBtn = e.target.closest('.search-res-route-btn');
           if (rBtn) {
             selectRoute(rBtn.dataset.resRoute, rBtn.dataset.resBound, rBtn.dataset.resService, true);
@@ -2215,20 +2225,23 @@
           }
         });
 
-        // Quick route chips & favorites delegation
+        // Quick route chips & favourites strip
         dom.quickRouteChips.addEventListener('click', e => {
           const btn = e.target.closest('.quick-route-btn');
           if (!btn) return;
-          const variants = state.routesByNumber.get(btn.dataset.quickRoute.toUpperCase());
-          if (variants && variants[0]) {
-            selectRoute(variants[0].route, variants[0].bound, variants[0].service_type, true);
-          }
+          lookupAndSelectRouteDirect(btn.dataset.quickRoute, 'O', '1', true);
         });
 
         dom.favoriteChips.addEventListener('click', e => {
-          const btn = e.target.closest('.fav-route-btn');
-          if (!btn) return;
-          selectRoute(btn.dataset.favRoute, btn.dataset.favBound, btn.dataset.favService, true);
+          const rBtn = e.target.closest('.fav-route-btn');
+          if (rBtn) {
+            lookupAndSelectRouteDirect(rBtn.dataset.favRoute, rBtn.dataset.favBound, rBtn.dataset.favService, true);
+            return;
+          }
+          const sBtn = e.target.closest('.fav-stop-btn');
+          if (sBtn) {
+            selectStopById(sBtn.dataset.favStop, true);
+          }
         });
 
         // Direction & Service Type switches
@@ -2254,8 +2267,16 @@
           selectRoute(state.selectedRoute.route, state.selectedRoute.bound, btn.dataset.switchService, true);
         });
 
-        // Stop row clicks in route view
+        // Stop row clicks & quick stop star in route view
         dom.routeStopsList.addEventListener('click', e => {
+          const favBtn = e.target.closest('.quick-fav-stop-btn');
+          if (favBtn) {
+            e.stopPropagation();
+            const sid = favBtn.dataset.quickFavStop;
+            const sObj = state.selectedRouteStops.find(s => s.stop === sid) || state.stopMap.get(sid);
+            if (sObj) toggleFavoriteStop(sObj);
+            return;
+          }
           const jumpBtn = e.target.closest('.stop-jump-btn');
           if (jumpBtn) {
             e.stopPropagation();
@@ -2282,11 +2303,12 @@
         dom.stopEtaList.addEventListener('click', e => {
           const btn = e.target.closest('.stop-eta-route-btn');
           if (!btn) return;
-          selectRoute(btn.dataset.openRoute, btn.dataset.openBound, btn.dataset.openService, true);
+          lookupAndSelectRouteDirect(btn.dataset.openRoute, btn.dataset.openBound, btn.dataset.openService, true);
         });
 
-        // Buttons: Favorite, Refresh, Auto-refresh, Retry
+        // Buttons: Favourite, Refresh, Auto-refresh, Retry
         dom.btnFavoriteRoute.addEventListener('click', toggleFavoriteCurrentRoute);
+        dom.btnFavoriteStop.addEventListener('click', () => toggleFavoriteStop(state.selectedStop));
         dom.btnRefreshEta.addEventListener('click', () => refreshActiveEta('manual'));
         dom.btnRefreshStopEta.addEventListener('click', () => refreshActiveEta('manual'));
         dom.chkAutoRefresh.addEventListener('change', e => {
@@ -2294,6 +2316,7 @@
           restartAutoRefreshTimer();
         });
         dom.btnRetryApi.addEventListener('click', loadInitialCatalog);
+        dom.btnRetryCatalog.addEventListener('click', loadInitialCatalog);
 
         // Map controls
         dom.btnMapReverse.addEventListener('click', () => {
@@ -2302,28 +2325,22 @@
           const variants = state.routesByNumber.get(state.selectedRoute.route.toUpperCase()) || [];
           const alt = variants.find(v => v.bound === targetBound);
           if (alt) {
-            KMBTracking.track('map_interaction', {
-              action: 'reverse_direction',
-              route_number: alt.route,
-              bound: alt.bound
-            });
+            KMBTracking.track('map_interaction', { action: 'reverse_direction', route_number: alt.route, bound: alt.bound });
             selectRoute(alt.route, alt.bound, alt.service_type, false);
           }
         });
 
         dom.btnMapFit.addEventListener('click', () => {
           fitMapToCurrentRoute();
-          KMBTracking.track('map_interaction', {
-            action: 'fit_bounds',
-            route_number: state.selectedRoute ? state.selectedRoute.route : undefined
-          });
+          KMBTracking.track('map_interaction', { action: 'fit_bounds', route_number: state.selectedRoute ? state.selectedRoute.route : undefined });
         });
 
         dom.btnMapBasemap.addEventListener('click', () => {
           setMapBasemap(state.basemap === 'street' ? 'topo' : 'street', true);
         });
 
-        // Language toggle
+        // Theme & Language toggles
+        dom.btnThemeToggle.addEventListener('click', toggleTheme);
         dom.btnLangToggle.addEventListener('click', () => {
           state.lang = state.lang === 'tc' ? 'en' : 'tc';
           safeSetStorage(STORAGE_KEYS.LANG, state.lang);
@@ -2331,66 +2348,61 @@
           KMBTracking.track('language_change', { language: state.lang });
         });
 
-        // Modals open/close
-        dom.btnOpenTracking.addEventListener('click', () => {
-          syncTrackingConfigInputs();
-          renderTrackingBadgeAndLog();
-          dom.modalTracking.classList.remove('hidden');
+        // Favourites Drawer
+        dom.btnOpenFavourites.addEventListener('click', () => {
+          renderFavouritesDrawer();
+          dom.modalFavourites.classList.remove('hidden');
         });
-        dom.btnCloseTracking.addEventListener('click', () => dom.modalTracking.classList.add('hidden'));
-        dom.modalTracking.addEventListener('click', e => {
-          if (e.target === dom.modalTracking) dom.modalTracking.classList.add('hidden');
+        dom.btnCloseFavourites.addEventListener('click', () => dom.modalFavourites.classList.add('hidden'));
+        dom.modalFavourites.addEventListener('click', e => {
+          if (e.target === dom.modalFavourites) dom.modalFavourites.classList.add('hidden');
         });
 
-        dom.btnSaveTracking.addEventListener('click', () => {
-          KMBTracking.config = {
-            gtmId: dom.cfgGtmId.value.trim(),
-            ga4Id: dom.cfgGa4Id.value.trim(),
-            metaPixelId: dom.cfgMetaId.value.trim(),
-            tiktokPixelId: dom.cfgTiktokId.value.trim(),
-            consentAnalytics: dom.cfgConsentAnalytics.checked,
-            consentAds: dom.cfgConsentAds.checked
-          };
-          safeSetStorage(STORAGE_KEYS.TRACKING_CFG, KMBTracking.config);
-          KMBTracking.applyConsent();
-          KMBTracking.injectConfiguredTags();
-          KMBTracking.track('consent_update', {
-            analytics_storage: KMBTracking.config.consentAnalytics ? 'granted' : 'denied',
-            ad_storage: KMBTracking.config.consentAds ? 'granted' : 'denied'
+        document.querySelectorAll('.fav-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.favDrawerTab = btn.dataset.favTab;
+            renderFavouritesDrawer();
           });
-          showToast('已儲存 GTM / GA4 / Pixel 設定並更新 Consent Mode', 'success');
         });
 
-        dom.btnCopyGtmSchema.addEventListener('click', () => {
-          copyTextToClipboard(JSON.stringify(KMBTracking.getSchemaSpec(), null, 2), '已複製 GA4 / GTM 事件規格 JSON');
-        });
-
-        dom.btnClearEvents.addEventListener('click', () => {
-          KMBTracking.eventLog = [];
-          renderTrackingBadgeAndLog();
-        });
-
-        dom.btnOpenSeo.addEventListener('click', openSeoModal);
-        dom.btnCloseSeo.addEventListener('click', () => dom.modalSeo.classList.add('hidden'));
-        dom.modalSeo.addEventListener('click', e => {
-          if (e.target === dom.modalSeo) dom.modalSeo.classList.add('hidden');
-        });
-        dom.btnCopyJsonld.addEventListener('click', () => {
-          copyTextToClipboard(dom.seoPreviewJsonld.textContent, '已複製動態 JSON-LD');
-        });
-
-        dom.btnOpenGaps.addEventListener('click', () => dom.modalGaps.classList.remove('hidden'));
-        dom.btnOpenGapsInline.addEventListener('click', () => dom.modalGaps.classList.remove('hidden'));
-        dom.btnCloseGaps.addEventListener('click', () => dom.modalGaps.classList.add('hidden'));
-        dom.modalGaps.addEventListener('click', e => {
-          if (e.target === dom.modalGaps) dom.modalGaps.classList.add('hidden');
+        dom.favDrawerList.addEventListener('click', e => {
+          const delR = e.target.closest('.del-fav-route-btn');
+          if (delR) {
+            state.favRoutes.splice(Number(delR.dataset.delFavRoute), 1);
+            safeSetStorage(STORAGE_KEYS.FAV_ROUTES, state.favRoutes);
+            renderRouteHeader();
+            renderFavoritesBar();
+            renderFavouritesDrawer();
+            return;
+          }
+          const delS = e.target.closest('.del-fav-stop-btn');
+          if (delS) {
+            state.favStops.splice(Number(delS.dataset.delFavStop), 1);
+            safeSetStorage(STORAGE_KEYS.FAV_STOPS, state.favStops);
+            renderStopFavButton();
+            renderRouteStopsList();
+            renderFavoritesBar();
+            renderFavouritesDrawer();
+            return;
+          }
+          const openR = e.target.closest('.drawer-open-route');
+          if (openR) {
+            dom.modalFavourites.classList.add('hidden');
+            lookupAndSelectRouteDirect(openR.dataset.drawerRoute, openR.dataset.drawerBound, openR.dataset.drawerService, true);
+            return;
+          }
+          const openS = e.target.closest('.drawer-open-stop');
+          if (openS) {
+            dom.modalFavourites.classList.add('hidden');
+            selectStopById(openS.dataset.drawerStop, true);
+          }
         });
 
         window.addEventListener('hashchange', restoreFromHash);
       }
 
       // =========================================================================
-      // 14. BOOTSTRAP
+      // 15. BOOTSTRAP
       // =========================================================================
       function boot() {
         if (window.lucide) window.lucide.createIcons();
@@ -2398,10 +2410,7 @@
         bindEvents();
         applyLanguage();
         initMap();
-        KMBTracking.track('page_view', {
-          page_title: document.title,
-          page_type: 'home'
-        });
+        KMBTracking.track('page_view', { page_title: document.title, page_type: 'home' });
         loadInitialCatalog();
       }
 
